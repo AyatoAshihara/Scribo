@@ -1,0 +1,211 @@
+.metaRow {
+  font-size: 12px;
+  color: #a1a1aa;
+  font-variant-numeric: tabular-nums;
+}
+
+.loading {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #1f1f1f;
+  background: #0a0a0a;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.error {
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  background: rgba(185, 28, 28, 0.12);
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #fca5a5;
+  font-size: 12px;
+}
+
+.emptyCard {
+  border: 1px dashed #2a2a2a;
+  border-radius: 14px;
+  padding: 18px;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.emptyTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.emptyHint {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.primaryButton {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #10b981;
+  background: #10b981;
+  color: #02160f;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.resultStack {
+  display: grid;
+  gap: 12px;
+}
+
+.summaryCard {
+  border: 1px solid #1f1f1f;
+  border-radius: 14px;
+  padding: 16px;
+  background: #0a0a0a;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.summaryTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.summaryMeta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #a1a1aa;
+  font-variant-numeric: tabular-nums;
+}
+
+.statusBadge {
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  height: fit-content;
+}
+
+.card {
+  border: 1px solid #1f1f1f;
+  border-radius: 14px;
+  padding: 16px;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.questionGrid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.questionCard {
+  border: 1px solid #1f1f1f;
+  border-radius: 12px;
+  padding: 12px;
+  background: #0f0f0f;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.questionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.questionKey {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.rankBadge {
+  border: 1px solid #2a2a2a;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: #e4e4e7;
+  background: #0a0a0a;
+}
+
+.questionMeta {
+  font-size: 12px;
+  color: #a1a1aa;
+  font-variant-numeric: tabular-nums;
+}
+
+.criteriaList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.criteriaBlock {
+  border: 1px solid #1f1f1f;
+  border-radius: 12px;
+  padding: 12px;
+  background: #0f0f0f;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.criteriaTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.criteriaItem {
+  border-top: 1px solid #1f1f1f;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.criteriaHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #e4e4e7;
+}
+
+.criteriaPoints {
+  font-variant-numeric: tabular-nums;
+  color: #a1a1aa;
+}
+
+.criteriaComment {
+  font-size: 12px;
+  color: #a1a1aa;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.primaryButton:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}

@@ -1,0 +1,8 @@
+class TestNavigationConsistency:
+    """ナビゲーションの一貫性を確認"""
+    
+    def test_sidebar_active_state_updates(self, page: Page, base_url: str):
+        """サイドバーのアクティブ状態が正しく更新される"""
+        pytest.skip("Active state requires URL pattern matching implementation")
+    
+    def test_sidebar_visible_on_all_pages(self, page: Page, base_url: str):

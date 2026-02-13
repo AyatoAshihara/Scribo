@@ -1,0 +1,38 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - heading "問題一覧" [level=1] [ref=e5]
+    - paragraph [ref=e6]: ITストラテジスト午後Ⅱ論述式試験の過去問題です
+  - list [ref=e7]:
+    - listitem [ref=e8]:
+      - 'link "R5春 問1: DX戦略の立案" [ref=e9] [cursor=pointer]':
+        - /url: /exam/essay/q1
+        - generic [ref=e10]:
+          - generic [ref=e12]: 2025年 春
+          - 'heading "R5春 問1: DX戦略の立案" [level=3] [ref=e13]'
+          - paragraph [ref=e14]: 事業変革を推進するためのIT戦略を論述せよ
+          - generic [ref=e15]:
+            - generic [ref=e16]: ✓ 設計
+            - generic [ref=e17]: ✓ 回答
+            - generic [ref=e18]: ✓ 採点
+    - listitem [ref=e19]:
+      - 'link "R5春 問2: クラウド移行戦略" [ref=e20] [cursor=pointer]':
+        - /url: /exam/essay/q2
+        - generic [ref=e21]:
+          - generic [ref=e23]: 2025年 春
+          - 'heading "R5春 問2: クラウド移行戦略" [level=3] [ref=e24]'
+          - paragraph [ref=e25]: オンプレミスからクラウドへの移行計画を論述せよ
+          - generic [ref=e26]:
+            - generic [ref=e27]: ✓ 設計
+            - generic [ref=e28]: ○ 回答
+            - generic [ref=e29]: ○ 採点
+    - listitem [ref=e30]:
+      - 'link "R4秋 問1: AI活用戦略" [ref=e31] [cursor=pointer]':
+        - /url: /exam/essay/q1
+        - generic [ref=e32]:
+          - generic [ref=e34]: 2024年 秋
+          - 'heading "R4秋 問1: AI活用戦略" [level=3] [ref=e35]'
+          - paragraph [ref=e36]: 生成AIを活用した業務改革を論述せよ
+          - generic [ref=e37]:
+            - generic [ref=e38]: ✓ 設計
+            - generic [ref=e39]: ✓ 回答
+            - generic [ref=e40]: ✓ 採点

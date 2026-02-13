@@ -1,18 +1,31 @@
 {% extends "base.html" %}
 
-{% block head %}
-<script src="/static/js/modules.js"></script>
+{% block head_scripts %}
+<script defer src="/static/js/modules.js"></script>
 {% endblock %}
 
 {% block content %}
-<div x-data="modulesPage" class="max-w-5xl mx-auto pb-20">
+<div x-data="modulesPage" class="max-w-5xl mx-auto">
+    <!-- 戻るボタン（44x44px最小タップ領域確保） -->
+    <div class="mb-6">
+        <a href="/" class="inline-flex items-center gap-2 p-2 rounded-lg text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#2A2A2A] transition-all duration-150" aria-label="ダッシュボードに戻る">
+            <span class="material-symbols-rounded text-xl">arrow_back</span>
+            <span class="text-sm font-medium">ダッシュボードに戻る</span>
+        </a>
+    </div>
+    
     <!-- Header -->
-    <div class="flex justify-between items-center mb-6">
+    <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-8">
         <div>
-            <h1 class="text-3xl font-bold text-on-surface">準備モジュール (Assets)</h1>
-            <p class="text-on-surface-variant mt-1">論文の「ネタ」を部品化してストックしましょう</p>
+            <h1 class="text-3xl font-bold text-[#FAFAFA] text-balance">
+                準備モジュール
+            </h1>
+            <p class="text-sm text-[#A1A1AA] mt-2 flex items-center gap-1">
+                <span class="material-symbols-rounded text-sm">inventory_2</span>
+                論文の「ネタ」を部品化してストックしましょう
+            </p>
         </div>
-        <button @click="openCreateModal()" class="btn btn-primary rounded-full px-6 gap-2 shadow-md">
+        <button @click="openCreateModal()" class="sc-btn sc-btn-primary w-full md:w-auto">
             <span class="material-symbols-rounded">add</span>
             新規作成
         </button>
@@ -20,22 +33,32 @@
 
     <!-- Loading -->
     <template x-if="loading && modules.length === 0">
-        <div class="flex justify-center py-12">
-            <span class="loading loading-spinner loading-lg text-primary"></span>
+        <div class="flex flex-col items-center justify-center py-20">
+            <div class="sc-spinner mb-4"></div>
+            <p class="text-sm text-[#A1A1AA]">読み込み中...</p>
         </div>
     </template>
 
     <!-- Empty State -->
     <template x-if="!loading && modules.length === 0">
-        <div class="text-center py-16 bg-surface-variant/30 rounded-3xl border border-outline/10">
-            <span class="material-symbols-rounded text-6xl text-outline/50 mb-4">inventory_2</span>
-            <h3 class="text-xl font-bold text-on-surface mb-2">モジュールがありません</h3>
-            <p class="text-on-surface-variant mb-6">あなたの経験や知識をモジュールとして登録しましょう</p>
-            <div class="flex justify-center gap-3">
-                <button @click="seedModules()" class="btn btn-ghost rounded-full text-primary">
+        <div class="sc-empty">
+            <div class="w-20 h-20 rounded-full bg-accent-muted flex items-center justify-center mb-6">
+                <span class="material-symbols-rounded text-4xl text-accent">inventory_2</span>
+            </div>
+            <h3 class="sc-empty-title">
+                モジュールがありません
+            </h3>
+            <p class="sc-empty-description">
+                あなたの経験や知識をモジュールとして登録しましょう。<br>
+                蓄積したモジュールは論文設計時に再利用できます。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button @click="seedModules()" class="sc-btn sc-btn-secondary">
+                    <span class="material-symbols-rounded">download</span>
                     テンプレートを読み込む
                 </button>
-                <button @click="openCreateModal()" class="btn btn-primary rounded-full">
+                <button @click="openCreateModal()" class="sc-btn sc-btn-primary">
+                    <span class="material-symbols-rounded">add_circle</span>
                     最初のモジュールを作成
                 </button>
             </div>
@@ -43,29 +66,51 @@
     </template>
 
     <!-- Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         <template x-for="module in modules" :key="module.module_id">
-            <div class="card bg-base-100 shadow-sm hover:shadow-md transition-shadow border border-base-200 rounded-2xl">
-                <div class="card-body p-5">
-                    <div class="flex justify-between items-start mb-2">
-                        <span class="badge border-0 font-medium" :class="getCategoryClass(module.category)" x-text="module.category"></span>
-                        <div class="dropdown dropdown-end">
-                            <label tabindex="0" class="btn btn-circle btn-ghost btn-sm">
-                                <span class="material-symbols-rounded text-on-surface-variant">more_vert</span>
-                            </label>
-                            <ul tabindex="0" class="dropdown-content z-[1] menu p-2 shadow-lg bg-base-100 rounded-xl w-40 border border-base-200">
-                                <li><a @click="openEditModal(module)" class="gap-2"><span class="material-symbols-rounded text-sm">edit</span>編集</a></li>
-                                <li><a @click="deleteModule(module.module_id)" class="gap-2 text-error"><span class="material-symbols-rounded text-sm">delete</span>削除</a></li>
-                            </ul>
+            <div class="sc-card group animate-fade-in">
+                <div class="sc-card-body">
+                    <!-- Card Header -->
+                    <div class="flex justify-between items-start mb-4">
+                        <span 
+                            class="sc-badge font-semibold"
+                            :class="{
+                                'sc-badge-accent': module.category === '背景',
+                                'sc-badge-warning': module.category === '課題',
+                                'sc-badge-success': module.category === '解決策',
+                                'sc-badge-error': module.category === '結果',
+                                'sc-badge-neutral': !['背景', '課題', '解決策', '結果'].includes(module.category)
+                            }"
+                            x-text="module.category">
+                        </span>
+                        
+                        <!-- Action Buttons -->
+                        <div class="flex gap-1">
+                            <button 
+                                @click="openEditModal(module)" 
+                                class="sc-btn-icon"
+                                aria-label="編集">
+                                <span class="material-symbols-rounded text-lg">edit</span>
+                            </button>
+                            <button 
+                                @click="deleteModule(module.module_id)" 
+                                class="sc-btn-icon text-[#EF4444]"
+                                aria-label="削除">
+                                <span class="material-symbols-rounded text-lg">delete</span>
+                            </button>
                         </div>
                     </div>
                     
-                    <h3 class="card-title text-lg font-bold text-on-surface mb-2" x-text="module.title"></h3>
-                    <p class="text-on-surface-variant text-sm line-clamp-3 mb-4 whitespace-pre-wrap" x-text="module.content"></p>
+                    <!-- Card Title -->
+                    <h3 class="font-semibold text-[#FAFAFA] mb-3 line-clamp-2 group-hover:text-accent transition-colors duration-150" x-text="module.title"></h3>
                     
-                    <div class="flex flex-wrap gap-1 mt-auto">
+                    <!-- Card Content -->
+                    <p class="text-sm text-[#A1A1AA] line-clamp-3 mb-4 leading-relaxed whitespace-pre-wrap text-pretty" x-text="module.content"></p>
+                    
+                    <!-- Tags -->
+                    <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-[#2A2A2A]">
                         <template x-for="tag in module.tags" :key="tag">
-                            <span class="badge badge-sm badge-outline text-xs text-outline" x-text="tag"></span>
+                            <span class="inline-flex items-center px-2 py-1 rounded-md bg-[#1A1A1A] text-xs font-medium text-[#A1A1AA]" x-text="tag"></span>
                         </template>
                     </div>
                 </div>
@@ -74,68 +119,128 @@
     </div>
 
     <!-- Modal -->
-    <dialog id="module-modal" class="modal">
-        <div class="modal-box w-11/12 max-w-2xl rounded-3xl bg-base-100 p-0 overflow-hidden">
-            <div class="p-6 border-b border-base-200 bg-surface-container-low">
-                <h3 class="font-bold text-xl text-on-surface" x-text="isEditing ? 'モジュールを編集' : '新規モジュール作成'"></h3>
-            </div>
-            
-            <div class="p-6 space-y-4">
-                <div class="form-control">
-                    <label class="label">
-                        <span class="label-text font-medium">タイトル</span>
-                    </label>
-                    <input type="text" x-model="form.title" placeholder="例: A社の基幹システム刷新プロジェクト" class="input input-bordered rounded-xl bg-surface-container-lowest" />
+    <div 
+        x-data="{ modalOpen: false }"
+        @open-module-modal.window="modalOpen = true"
+        @close-module-modal.window="modalOpen = false"
+        x-show="modalOpen"
+        x-cloak>
+        
+        <!-- Backdrop -->
+        <div 
+            x-show="modalOpen"
+            x-transition:enter="transition-opacity duration-150 ease-out"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition-opacity duration-150 ease-out"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            @click="modalOpen = false; closeModal()"
+            class="sc-modal-backdrop">
+        </div>
+        
+        <!-- Modal Content -->
+        <div class="sc-modal">
+            <div 
+                x-show="modalOpen"
+                x-transition:enter="transition duration-150 ease-out"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                x-transition:leave="transition duration-150 ease-out"
+                x-transition:leave-start="opacity-100 scale-100"
+                x-transition:leave-end="opacity-0 scale-95"
+                class="sc-modal-content max-w-2xl w-full max-h-[90dvh] overflow-y-auto"
+                @click.stop
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="module-modal-title">
+                
+                <!-- Modal Header -->
+                <div class="mb-6">
+                    <h3 id="module-modal-title" class="sc-modal-title flex items-center gap-2">
+                        <span class="material-symbols-rounded text-accent" x-text="isEditing ? 'edit_note' : 'add_circle'"></span>
+                        <span x-text="isEditing ? 'モジュールを編集' : '新規モジュール作成'"></span>
+                    </h3>
                 </div>
+                
+                <!-- Modal Body -->
+                <div class="space-y-6">
+                    <!-- Title -->
+                    <div class="sc-field">
+                        <label class="sc-label">タイトル <span class="text-[#EF4444]">*</span></label>
+                        <input 
+                            type="text" 
+                            x-model="form.title" 
+                            placeholder="例: A社の基幹システム刷新プロジェクト" 
+                            class="sc-input" />
+                    </div>
 
-                <div class="form-control">
-                    <label class="label">
-                        <span class="label-text font-medium">カテゴリ</span>
-                    </label>
-                    <div class="flex flex-wrap gap-2">
-                        <template x-for="cat in categories" :key="cat">
+                    <!-- Category -->
+                    <div class="sc-field">
+                        <label class="sc-label">カテゴリ</label>
+                        <div class="flex flex-wrap gap-2">
+                            <template x-for="cat in categories" :key="cat">
+                                <button 
+                                    type="button"
+                                    @click="form.category = cat"
+                                    class="sc-btn sc-btn-sm"
+                                    :class="form.category === cat 
+                                        ? 'sc-btn-primary' 
+                                        : 'sc-btn-secondary'"
+                                    x-text="cat">
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="sc-field">
+                        <div class="flex justify-between items-center">
+                            <label class="sc-label">内容</label>
                             <button 
-                                type="button"
-                                @click="form.category = cat"
-                                class="btn btn-sm rounded-full"
-                                :class="form.category === cat ? 'btn-primary' : 'btn-ghost bg-surface-variant/50'"
-                                x-text="cat">
+                                @click="rewriteContent()" 
+                                type="button" 
+                                class="sc-btn sc-btn-ghost sc-btn-sm text-accent"
+                                :disabled="loading"
+                                :aria-busy="loading">
+                                <span class="material-symbols-rounded text-lg" :class="loading ? 'animate-spin' : ''">auto_awesome</span>
+                                <span x-text="loading ? '生成中...' : 'AIリライト'"></span>
                             </button>
-                        </template>
+                        </div>
+                        <textarea 
+                            x-model="form.content" 
+                            class="sc-textarea h-56" 
+                            placeholder="具体的な数値や事実を含めて記述してください...&#10;&#10;例：&#10;• プロジェクト背景：レガシーシステムの保守コスト年間3億円&#10;• 期間：2022年4月〜2024年3月（24ヶ月）&#10;• 予算：15億円&#10;• 体制：内部メンバー20名、ベンダー50名"></textarea>
+                        <p class="text-xs text-[#71717A] mt-1 flex items-center gap-1">
+                            <span class="material-symbols-rounded text-xs">info</span>
+                            具体的な数値や事実を含めると、論文で説得力が増します
+                        </p>
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="sc-field">
+                        <label class="sc-label">タグ <span class="text-[#71717A] font-normal">(カンマ区切り)</span></label>
+                        <input 
+                            type="text" 
+                            x-model="form.tags" 
+                            placeholder="例: 予算超過, 納期遅延, ステークホルダー管理" 
+                            class="sc-input" />
                     </div>
                 </div>
 
-                <div class="form-control">
-                    <label class="label">
-                        <span class="label-text font-medium">内容</span>
-                        <button 
-                            @click="rewriteContent()" 
-                            type="button" 
-                            class="btn btn-xs btn-ghost text-primary gap-1"
-                            :disabled="loading">
-                            <span class="material-symbols-rounded text-sm" :class="loading ? 'animate-spin' : ''">auto_awesome</span>
-                            <span x-text="loading ? '生成中...' : 'AIリライト'"></span>
-                        </button>
-                    </label>
-                    <textarea x-model="form.content" class="textarea textarea-bordered h-48 rounded-xl bg-surface-container-lowest text-base leading-relaxed" placeholder="具体的な数値や事実を含めて記述してください..."></textarea>
+                <!-- Modal Footer -->
+                <div class="sc-modal-actions mt-8">
+                    <button @click="closeModal(); $dispatch('close-module-modal')" class="sc-btn sc-btn-secondary">
+                        <span class="material-symbols-rounded">close</span>
+                        キャンセル
+                    </button>
+                    <button @click="saveModule(); $dispatch('close-module-modal')" class="sc-btn sc-btn-primary">
+                        <span class="material-symbols-rounded">check_circle</span>
+                        保存
+                    </button>
                 </div>
-
-                <div class="form-control">
-                    <label class="label">
-                        <span class="label-text font-medium">タグ (カンマ区切り)</span>
-                    </label>
-                    <input type="text" x-model="form.tags" placeholder="例: 予算超過, 納期遅延, ステークホルダー管理" class="input input-bordered rounded-xl bg-surface-container-lowest" />
-                </div>
-            </div>
-
-            <div class="p-6 border-t border-base-200 bg-surface-container-low flex justify-end gap-2">
-                <button @click="closeModal()" class="btn btn-ghost rounded-full">キャンセル</button>
-                <button @click="saveModule()" class="btn btn-primary rounded-full px-6">保存</button>
             </div>
         </div>
-        <form method="dialog" class="modal-backdrop">
-            <button @click="closeModal()">close</button>
-        </form>
-    </dialog>
+    </div>
 </div>
 {% endblock %}

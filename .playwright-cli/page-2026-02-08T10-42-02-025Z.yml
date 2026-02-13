@@ -1,0 +1,76 @@
+- generic [ref=e3]:
+  - heading "Design System Playground" [level=1] [ref=e4]
+  - generic [ref=e5]:
+    - heading "Buttons" [level=2] [ref=e6]
+    - generic [ref=e7]:
+      - button "Primary Button" [ref=e8] [cursor=pointer]
+      - button "Secondary Button" [ref=e9] [cursor=pointer]
+      - button "Ghost Button" [ref=e10] [cursor=pointer]
+      - button "Danger Button" [ref=e11] [cursor=pointer]
+      - button "Small" [ref=e12] [cursor=pointer]
+      - button "Large" [ref=e13] [cursor=pointer]
+      - button "Disabled" [disabled] [ref=e14]
+  - generic [ref=e15]:
+    - heading "Cards" [level=2] [ref=e16]
+    - generic [ref=e17]:
+      - generic [ref=e19]:
+        - heading "Card Title" [level=2] [ref=e20]
+        - paragraph [ref=e21]: This is a card description with some sample text.
+        - button "Action" [ref=e22] [cursor=pointer]
+      - generic [ref=e24]:
+        - heading "Another Card" [level=2] [ref=e25]
+        - paragraph [ref=e26]: Cards can contain any content you want.
+      - generic [ref=e28]:
+        - heading "Third Card" [level=2] [ref=e29]
+        - paragraph [ref=e30]: All cards have consistent styling.
+  - generic [ref=e31]:
+    - heading "Badges" [level=2] [ref=e32]
+    - generic [ref=e33]:
+      - generic [ref=e34]: Success
+      - generic [ref=e35]: Error
+      - generic [ref=e36]: Warning
+      - generic [ref=e37]: Neutral
+      - generic [ref=e38]: Accent
+  - generic [ref=e39]:
+    - heading "Status Badges" [level=2] [ref=e40]
+    - generic [ref=e41]:
+      - generic [ref=e42]:
+        - generic [ref=e43]:
+          - generic [ref=e44]: ✓
+          - generic [ref=e45]: Design
+        - generic [ref=e46]:
+          - generic [ref=e47]: ○
+          - generic [ref=e48]: Design
+      - generic [ref=e49]:
+        - generic [ref=e50]:
+          - generic [ref=e51]: ✓
+          - generic [ref=e52]: Answer
+        - generic [ref=e53]:
+          - generic [ref=e54]: ○
+          - generic [ref=e55]: Answer
+      - generic [ref=e56]:
+        - generic [ref=e57]:
+          - generic [ref=e58]: ✓
+          - generic [ref=e59]: Result
+        - generic [ref=e60]:
+          - generic [ref=e61]: ○
+          - generic [ref=e62]: Result
+  - generic [ref=e63]:
+    - heading "Spinners" [level=2] [ref=e64]
+    - generic [ref=e65]:
+      - generic [ref=e66]:
+        - generic "読み込み中..." [ref=e67]
+        - generic [ref=e72]: Small
+      - generic [ref=e73]:
+        - generic "読み込み中..." [ref=e74]
+        - generic [ref=e79]: Medium
+      - generic [ref=e80]:
+        - generic "読み込み中..." [ref=e81]
+        - generic [ref=e86]: Large
+  - generic [ref=e87]:
+    - heading "Color Palette" [level=2] [ref=e88]
+    - generic [ref=e89]:
+      - generic [ref=e91]: Accent (#10B981)
+      - generic [ref=e93]: Accent Hover (#059669)
+      - generic [ref=e96]: Surface 1 (#0A0A0A)
+      - generic [ref=e99]: Surface 2 (#111111)

@@ -2,7 +2,7 @@
 import 'source-map-support/register';
 import * as cdk from 'aws-cdk-lib';
 import { ScriboEcrStack } from '../lib/scribo-ecr-stack';
-import { ScriboFargateStack } from '../lib/scribo-fargate-stack';
+import { ScriboAppRunnerStack } from '../lib/scribo-app-runner-stack';
 import { ScriboGitHubOidcStack } from '../lib/scribo-github-oidc-stack';
 
 const app = new cdk.App();
@@ -24,12 +24,12 @@ const ecrStack = new ScriboEcrStack(app, 'ScriboEcrStack', {
   description: 'Scribo ECR Repository',
 });
 
-// Step 2: Fargateスタック（イメージプッシュ後にデプロイ）
-const fargateStack = new ScriboFargateStack(app, 'ScriboFargateStack', {
+// Step 2: App Runnerスタック（移行用）
+const appRunnerStack = new ScriboAppRunnerStack(app, 'ScriboAppRunnerStack', {
   env,
-  description: 'Scribo FastAPI + htmx application on ECS Fargate',
+  description: 'Scribo FastAPI + htmx application on AWS App Runner',
   repository: ecrStack.repository,
 });
+appRunnerStack.addDependency(ecrStack);
 
-// 依存関係を設定
-fargateStack.addDependency(ecrStack);
+

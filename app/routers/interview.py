@@ -3,8 +3,8 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from typing import Optional
 
-from services.interview import InterviewService
-from models.interview import InterviewSession, DesignProposal
+from app.services.interview import InterviewService
+from app.models.interview import InterviewSession, DesignProposal
 
 router = APIRouter()
 

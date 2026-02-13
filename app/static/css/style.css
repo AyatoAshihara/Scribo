@@ -1,18 +1,277 @@
 /**
  * Scribo カスタムスタイルシート
- * UI Design Guidelines v3.0 (Material Design 3) 準拠
+ * "The Strategist's Forge" Design System
+ * 
+ * Domain: 書斎、図書館、建築設計事務所
+ * Metaphor: Ink, Parchment, Blueprint, Mentor
  */
 
 /* ============================================
-   1. Google Fonts
+   1. Scribo Design Tokens
    ============================================ */
-/* Imported in base.html */
+
+:root {
+  /* === Surface Colors - 書斎の紙と木材 === */
+  --parchment-50: #faf8f5;
+  --parchment-100: #f5f3f0;
+  --parchment-200: #e8e6e3;
+  
+  /* === Text Colors - インクと鉛筆 === */
+  --ink-black: #0a0a0a;
+  --graphite-600: #4a5568;
+  --graphite-500: #64748b;
+  --graphite-400: #94a3b8;
+  --graphite-300: #cbd5e1;
+  
+  /* === Accent Colors - 設計図と進捗 === */
+  --blueprint-blue: #3b82f6;
+  --blueprint-blue-rgb: 59, 130, 246;
+  --mentor-purple: #8b5cf6;
+  --mentor-purple-rgb: 139, 92, 246;
+  --progress-green: #10b981;
+  --progress-green-rgb: 16, 185, 129;
+  --warning-amber: #f59e0b;
+  --warning-amber-rgb: 245, 158, 11;
+  --error-red: #ef4444;
+  --error-red-rgb: 239, 68, 68;
+  
+  /* === Borders - 静かな構造線 === */
+  --slate-border: #e2e8f0;
+  --slate-border-hover: #cbd5e1;
+  
+  /* === Spacing Scale - 8px Base Unit === */
+  --space-1: 0.5rem;    /* 8px */
+  --space-2: 1rem;      /* 16px */
+  --space-3: 1.5rem;    /* 24px */
+  --space-4: 2rem;      /* 32px */
+  --space-5: 2.5rem;    /* 40px */
+  --space-6: 3rem;      /* 48px */
+  --space-8: 4rem;      /* 64px */
+  --space-12: 6rem;     /* 96px */
+  
+  /* === Typography === */
+  --font-display: 'IBM Plex Sans', 'Noto Sans JP', sans-serif;
+  --font-body: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  
+  /* === Animation Timing === */
+  --duration-instant: 100ms;
+  --duration-quick: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+  
+  /* === Easing Functions === */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 
 /* ============================================
-   2. Material Design 3 Tokens (CSS Variables)
+   2. DaisyUI Theme Compatibility (Legacy)
+   ============================================ */
+[data-theme="scribo"] {
+    /* Primary: Blueprint Blue */
+    --p: 0.485 0.16 285;
+    --pc: 1 0 0; /* #FFFFFF */
+    
+    /* Secondary: Mentor Purple */
+    --s: 0.45 0.05 285;
+    --sc: 1 0 0; /* #FFFFFF */
+    
+    /* Accent: Progress Green */
+    --a: 0.45 0.1 340;
+    --ac: 1 0 0; /* #FFFFFF */
+    
+    /* Neutral: Graphite */
+    --n: 0.5 0.05 285;
+    --nc: 1 0 0; /* #FFFFFF */
+    
+    /* Base Colors: Parchment */
+    --b1: 0.98 0.01 285; /* #FEF7FF → Parchment 50 */
+    --b2: 0.92 0.01 285; /* #E7E0EC → Parchment 200 */
+    --b3: 0.99 0.01 285; /* #FDF8FD → Parchment 100 */
+    --bc: 0.2 0.01 285; /* #1D1B20 → Ink Black */
+    
+    /* State Colors */
+    --in: 0.2 0.1 285;
+    --inc: 1 0 0;
+    
+    --su: 0.65 0.18 150; /* Progress Green */
+    --suc: 1 0 0;
+    
+    --wa: 0.75 0.15 85; /* Warning Amber */
+    --wac: 0.2 0.01 285;
+    
+    --er: 0.5 0.2 25; /* Error Red */
+    --erc: 1 0 0;
+    
+    /* UI Variables */
+    --rounded-box: 1rem;
+    --rounded-btn: 100px;
+    --rounded-badge: 1.9rem;
+    --animation-btn: 0.25s;
+    --btn-focus-scale: 0.95;
+    --border-btn: 1px;
+    --tab-border: 1px;
+    --tab-radius: 0.5rem;
+}
+
+/* ============================================
+   3. Dark Mode - Midnight Study
+   ============================================ */
+[data-theme="scribo-dark"] {
+    /* === Surface Colors - 深夜の書斎 === */
+    --midnight-950: #0a0a0a;
+    --midnight-900: #111111;
+    --midnight-800: #1a1a1a;
+    
+    /* === Text Colors - 紙の上の白いインク === */
+    --parchment-white: #fafafa;
+    --graphite-300: #cbd5e1;
+    --graphite-500: #64748b;
+    
+    /* === Accent Colors - 暗闇で輝く === */
+    --blueprint-blue-400: #60a5fa;
+    --blueprint-blue-rgb: 96, 165, 250;
+    --mentor-purple-400: #a78bfa;
+    --mentor-purple-rgb: 167, 139, 250;
+    --progress-green-400: #34d399;
+    --progress-green-rgb: 52, 211, 153;
+    --warning-amber-400: #fbbf24;
+    --warning-amber-rgb: 251, 191, 36;
+    --error-red-400: #f87171;
+    --error-red-rgb: 248, 113, 113;
+    
+    /* === Borders - かすかな区切り === */
+    --slate-border-dark: #1e293b;
+    --slate-border-dark-hover: #334155;
+    
+    /* DaisyUI Compatibility */
+    --p: 0.8 0.1 285;
+    --pc: 0.3 0.15 285;
+    
+    --s: 0.85 0.05 285;
+    --sc: 0.3 0.05 285;
+    
+    --a: 0.8 0.1 340;
+    --ac: 0.3 0.1 340;
+    
+    --n: 0.6 0.02 285;
+    --nc: 0.2 0.01 285;
+    
+    --b1: 0.15 0.01 285;
+    --b2: 0.2 0.01 285;
+    --b3: 0.35 0.02 285;
+    --bc: 0.9 0.01 285;
+    
+    --in: 0.9 0.05 285;
+    --inc: 0.2 0.01 285;
+    
+    --su: 0.65 0.18 150;
+    --suc: 0.2 0.01 285;
+    
+    --wa: 0.75 0.15 85;
+    --wac: 0.2 0.01 285;
+    
+    --er: 0.8 0.1 25;
+    --erc: 0.3 0.15 25;
+    
+    /* UI Variables */
+    --rounded-box: 1rem;
+    --rounded-btn: 100px;
+    --rounded-badge: 1.9rem;
+    --animation-btn: 0.25s;
+    --btn-focus-scale: 0.95;
+    --border-btn: 1px;
+    --tab-border: 1px;
+    --tab-radius: 0.5rem;
+}
+
+/* ============================================
+   4. Base Styles & Typography
+   ============================================ */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--parchment-50);
+    color: var(--ink-black);
+}
+
+[data-theme="scribo-dark"] body {
+    background: var(--midnight-950);
+    color: var(--parchment-white);
+}
+
+/* Typography Scale (Modular Scale 1.250 - Major Third) */
+.text-display {
+    font-family: var(--font-display);
+    font-size: 3.052rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+}
+
+.text-h1 {
+    font-family: var(--font-display);
+    font-size: 2.441rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+}
+
+.text-h2 {
+    font-family: var(--font-display);
+    font-size: 1.953rem;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.text-h3 {
+    font-family: var(--font-display);
+    font-size: 1.563rem;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.text-h4 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.text-body-lg {
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.text-body {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.text-small {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.text-xs {
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+/* ============================================
+   5. Legacy Material Design Variables (Deprecated)
    ============================================ */
 :root {
-    /* Material 3 Key Colors */
+    /* Kept for backward compatibility - will be removed in future */
     --md-sys-color-primary: #6750A4;
     --md-sys-color-on-primary: #FFFFFF;
     --md-sys-color-primary-container: #EADDFF;
@@ -45,13 +304,6 @@
 }
 
 /* DaisyUI overrides are handled in base.html tailwind config */
-
-    
-    --b1: 240 6% 10%;  /* base-100: #18181b */
-    --b2: 240 5% 16%;  /* base-200: #27272a */
-    --b3: 240 4% 26%;  /* base-300: #3f3f46 */
-    --bc: 0 0% 98%;    /* base-content: #fafafa */
-}
 
 /* ============================================
    3. ベーススタイル
@@ -478,21 +730,21 @@ body {
 }
 
 .prose-base-content {
-    --tw-prose-body: hsl(var(--bc));
-    --tw-prose-headings: hsl(var(--bc));
-    --tw-prose-links: hsl(var(--p));
-    --tw-prose-bold: hsl(var(--bc));
-    --tw-prose-counters: hsl(var(--bc) / 0.7);
-    --tw-prose-bullets: hsl(var(--bc) / 0.5);
-    --tw-prose-hr: hsl(var(--bc) / 0.2);
-    --tw-prose-quotes: hsl(var(--bc));
-    --tw-prose-quote-borders: hsl(var(--p) / 0.3);
-    --tw-prose-captions: hsl(var(--bc) / 0.7);
-    --tw-prose-code: hsl(var(--bc));
-    --tw-prose-pre-code: hsl(var(--bc));
-    --tw-prose-pre-bg: hsl(var(--b2));
-    --tw-prose-th-borders: hsl(var(--bc) / 0.3);
-    --tw-prose-td-borders: hsl(var(--bc) / 0.2);
+    --tw-prose-body: oklch(var(--bc));
+    --tw-prose-headings: oklch(var(--bc));
+    --tw-prose-links: oklch(var(--p));
+    --tw-prose-bold: oklch(var(--bc));
+    --tw-prose-counters: oklch(var(--bc) / 0.7);
+    --tw-prose-bullets: oklch(var(--bc) / 0.5);
+    --tw-prose-hr: oklch(var(--bc) / 0.2);
+    --tw-prose-quotes: oklch(var(--bc));
+    --tw-prose-quote-borders: oklch(var(--p) / 0.3);
+    --tw-prose-captions: oklch(var(--bc) / 0.7);
+    --tw-prose-code: oklch(var(--bc));
+    --tw-prose-pre-code: oklch(var(--bc));
+    --tw-prose-pre-bg: oklch(var(--b2));
+    --tw-prose-th-borders: oklch(var(--bc) / 0.3);
+    --tw-prose-td-borders: oklch(var(--bc) / 0.2);
 }
 
 .prose h3 {
@@ -500,21 +752,21 @@ body {
     font-weight: 700;
     margin-top: 1rem;
     margin-bottom: 0.5rem;
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 .prose p {
     margin-bottom: 0.75rem;
     line-height: 1.75;
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 .prose ul, .prose ol {
     margin-left: 1rem;
     margin-bottom: 0.75rem;
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 .prose li {
     margin-bottom: 0.25rem;
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* テキストエリア */
@@ -543,7 +795,7 @@ textarea {
 }
 
 [data-theme="dark"] .badge-ghost {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* タブ内のバッジも対応 */
@@ -570,18 +822,18 @@ textarea {
    18. radial-progress ダークモード対応
    ============================================ */
 [data-theme="dark"] .radial-progress {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* ============================================
    19. ステップ ダークモード対応
    ============================================ */
 [data-theme="dark"] .steps .step {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 [data-theme="dark"] .steps .step::after {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* ============================================
@@ -589,7 +841,7 @@ textarea {
    ============================================ */
 [data-theme="dark"] .table th,
 [data-theme="dark"] .table td {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* ============================================
@@ -598,7 +850,7 @@ textarea {
 [data-theme="dark"] .font-semibold,
 [data-theme="dark"] .font-bold,
 [data-theme="dark"] .font-medium {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* ============================================
@@ -606,46 +858,46 @@ textarea {
    ============================================ */
 /* カードタイトル */
 [data-theme="dark"] .card-title {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* 統計コンポーネント */
 [data-theme="dark"] .stat-title {
-    color: hsl(var(--bc) / 0.7);
+    color: oklch(var(--bc) / 0.7);
 }
 
 [data-theme="dark"] .stat-value {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 [data-theme="dark"] .stat-desc {
-    color: hsl(var(--bc) / 0.6);
+    color: oklch(var(--bc) / 0.6);
 }
 
 /* モーダル */
 [data-theme="dark"] .modal-box {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 [data-theme="dark"] .modal-box h3,
 [data-theme="dark"] .modal-box p {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* ドロップダウン */
 [data-theme="dark"] .dropdown-content {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* アラート */
 [data-theme="dark"] .alert {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* ヒーローセクション */
 [data-theme="dark"] .hero-content h1,
 [data-theme="dark"] .hero-content p {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* 通常のテキスト要素 */
@@ -655,29 +907,29 @@ textarea {
 [data-theme="dark"] h4,
 [data-theme="dark"] h5,
 [data-theme="dark"] h6 {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 [data-theme="dark"] p {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 [data-theme="dark"] label {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* タブ */
 [data-theme="dark"] .tab {
-    color: hsl(var(--bc) / 0.7);
+    color: oklch(var(--bc) / 0.7);
 }
 
 [data-theme="dark"] .tab-active {
-    color: hsl(var(--p));
+    color: oklch(var(--p));
 }
 
 /* tooltip */
 [data-theme="dark"] .tooltip::before {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* 背景付きカード内のテキスト */
@@ -687,18 +939,806 @@ textarea {
 [data-theme="dark"] .bg-base-200 p,
 [data-theme="dark"] .bg-base-200 span,
 [data-theme="dark"] .bg-base-200 div {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* フレックスアイテム内のテキスト */
 [data-theme="dark"] .flex p,
 [data-theme="dark"] .flex span {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
 }
 
 /* グリッドアイテム内のテキスト */
 [data-theme="dark"] .grid p,
 [data-theme="dark"] .grid span {
-    color: hsl(var(--bc));
+    color: oklch(var(--bc));
+}
+
+
+
+/* ============================================
+   SCRIBO DESIGN SYSTEM COMPONENTS
+   "The Strategist's Forge"
+   ============================================ */
+
+/* ============================================
+   S1. Buttons
+   ============================================ */
+
+/* Primary Button - Main Actions */
+.btn-primary-scribo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    
+    /* Gradient Background */
+    background: linear-gradient(135deg, var(--blueprint-blue) 0%, var(--mentor-purple) 100%);
+    color: white;
+    
+    /* Shape */
+    border-radius: 10px;
+    border: none;
+    
+    /* Typography */
+    font-family: var(--font-body);
+    font-size: 0.938rem;
+    font-weight: 600;
+    
+    /* Shadow */
+    box-shadow: 
+        0 1px 2px rgba(0, 0, 0, 0.05),
+        0 4px 8px rgba(var(--blueprint-blue-rgb), 0.15);
+    
+    /* Animation */
+    transition: 
+        transform var(--duration-quick) var(--ease-out),
+        box-shadow var(--duration-quick) var(--ease-out);
+    
+    cursor: pointer;
+}
+
+.btn-primary-scribo:hover {
+    transform: translateY(-1px);
+    box-shadow: 
+        0 4px 6px rgba(0, 0, 0, 0.07),
+        0 8px 16px rgba(var(--blueprint-blue-rgb), 0.2);
+}
+
+.btn-primary-scribo:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn-primary-scribo:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Secondary Button - Alternative Actions */
+.btn-secondary-scribo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    
+    background: transparent;
+    border: 1.5px solid var(--slate-border);
+    color: var(--graphite-600);
+    border-radius: 10px;
+    
+    font-family: var(--font-body);
+    font-size: 0.938rem;
+    font-weight: 600;
+    
+    transition: 
+        border-color var(--duration-quick),
+        background-color var(--duration-quick),
+        color var(--duration-quick);
+    
+    cursor: pointer;
+}
+
+.btn-secondary-scribo:hover {
+    border-color: var(--blueprint-blue);
+    background-color: rgba(var(--blueprint-blue-rgb), 0.05);
+    color: var(--blueprint-blue);
+}
+
+[data-theme="scribo-dark"] .btn-secondary-scribo {
+    border-color: var(--slate-border-dark);
+    color: var(--graphite-300);
+}
+
+[data-theme="scribo-dark"] .btn-secondary-scribo:hover {
+    border-color: var(--blueprint-blue-400);
+    background-color: rgba(var(--blueprint-blue-rgb), 0.1);
+    color: var(--blueprint-blue-400);
+}
+
+/* Ghost Button - Minimal Actions */
+.btn-ghost-scribo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    
+    background: transparent;
+    border: none;
+    color: var(--graphite-600);
+    border-radius: 10px;
+    
+    font-family: var(--font-body);
+    font-size: 0.938rem;
+    font-weight: 600;
+    
+    transition: 
+        background-color var(--duration-quick),
+        color var(--duration-quick);
+    
+    cursor: pointer;
+}
+
+.btn-ghost-scribo:hover {
+    background-color: rgba(var(--graphite-600), 0.05);
+    color: var(--ink-black);
+}
+
+/* Icon Button */
+.btn-icon-scribo {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    border: 1px solid var(--slate-border);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--graphite-600);
+    
+    transition: 
+        background-color var(--duration-quick),
+        border-color var(--duration-quick);
+    
+    cursor: pointer;
+}
+
+.btn-icon-scribo:hover {
+    background-color: rgba(var(--blueprint-blue-rgb), 0.05);
+    border-color: var(--blueprint-blue);
+}
+
+/* Button Sizes */
+.btn-sm { padding: 0.5rem 1rem; font-size: 0.875rem; }
+.btn-md { padding: var(--space-2) var(--space-3); font-size: 0.938rem; }
+.btn-lg { padding: var(--space-2) var(--space-4); font-size: 1rem; }
+
+/* ============================================
+   S2. Cards
+   ============================================ */
+
+.card-scribo {
+    /* Surface */
+    background: var(--parchment-50);
+    border: 1px solid var(--slate-border);
+    border-radius: 12px;
+    padding: var(--space-3);
+    
+    /* Shadow */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    
+    /* Animation */
+    transition: 
+        transform var(--duration-normal) var(--ease-out),
+        box-shadow var(--duration-normal) var(--ease-out),
+        border-color var(--duration-normal) var(--ease-out);
+}
+
+.card-scribo:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.08),
+        0 0 0 1px var(--blueprint-blue);
+    border-color: rgba(var(--blueprint-blue-rgb), 0.2);
+}
+
+[data-theme="scribo-dark"] .card-scribo {
+    background: var(--midnight-900);
+    border-color: var(--slate-border-dark);
+}
+
+[data-theme="scribo-dark"] .card-scribo:hover {
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.3),
+        0 0 0 1px var(--blueprint-blue-400);
+}
+
+/* Card Header */
+.card-header-scribo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+}
+
+/* Card Title */
+.card-title-scribo {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink-black);
+    margin: 0 0 var(--space-1) 0;
+}
+
+[data-theme="scribo-dark"] .card-title-scribo {
+    color: var(--parchment-white);
+}
+
+/* Card Description */
+.card-description-scribo {
+    color: var(--graphite-600);
+    font-size: 0.938rem;
+    line-height: 1.6;
+    margin-bottom: var(--space-3);
+}
+
+[data-theme="scribo-dark"] .card-description-scribo {
+    color: var(--graphite-300);
+}
+
+/* Card Footer */
+.card-footer-scribo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--slate-border);
+}
+
+[data-theme="scribo-dark"] .card-footer-scribo {
+    border-top-color: var(--slate-border-dark);
+}
+
+/* ============================================
+   S3. Badges
+   ============================================ */
+
+.badge-scribo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.badge-success-scribo {
+    background: rgba(var(--progress-green-rgb), 0.1);
+    color: var(--progress-green);
+}
+
+.badge-warning-scribo {
+    background: rgba(var(--warning-amber-rgb), 0.1);
+    color: var(--warning-amber);
+}
+
+.badge-error-scribo {
+    background: rgba(var(--error-red-rgb), 0.1);
+    color: var(--error-red);
+}
+
+.badge-info-scribo {
+    background: rgba(var(--blueprint-blue-rgb), 0.1);
+    color: var(--blueprint-blue);
+}
+
+.badge-neutral-scribo {
+    background: rgba(74, 85, 104, 0.1);
+    color: var(--graphite-600);
+}
+
+[data-theme="scribo-dark"] .badge-success-scribo {
+    background: rgba(var(--progress-green-rgb), 0.2);
+    color: var(--progress-green-400);
+}
+
+[data-theme="scribo-dark"] .badge-warning-scribo {
+    background: rgba(var(--warning-amber-rgb), 0.2);
+    color: var(--warning-amber-400);
+}
+
+[data-theme="scribo-dark"] .badge-error-scribo {
+    background: rgba(var(--error-red-rgb), 0.2);
+    color: var(--error-red-400);
+}
+
+[data-theme="scribo-dark"] .badge-info-scribo {
+    background: rgba(var(--blueprint-blue-rgb), 0.2);
+    color: var(--blueprint-blue-400);
+}
+
+/* ============================================
+   S4. Form Elements
+   ============================================ */
+
+.form-group-scribo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.form-label-scribo {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-black);
+}
+
+[data-theme="scribo-dark"] .form-label-scribo {
+    color: var(--parchment-white);
+}
+
+.form-input-scribo {
+    padding: var(--space-2);
+    background: var(--parchment-100);
+    border: 1.5px solid var(--slate-border);
+    border-radius: 8px;
+    
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--ink-black);
+    
+    transition: 
+        border-color var(--duration-quick),
+        box-shadow var(--duration-quick);
+}
+
+.form-input-scribo:focus {
+    outline: none;
+    border-color: var(--blueprint-blue);
+    box-shadow: 0 0 0 3px rgba(var(--blueprint-blue-rgb), 0.1);
+}
+
+.form-input-scribo::placeholder {
+    color: var(--graphite-400);
+}
+
+[data-theme="scribo-dark"] .form-input-scribo {
+    background: var(--midnight-900);
+    border-color: var(--slate-border-dark);
+    color: var(--parchment-white);
+}
+
+[data-theme="scribo-dark"] .form-input-scribo:focus {
+    border-color: var(--blueprint-blue-400);
+    box-shadow: 0 0 0 3px rgba(var(--blueprint-blue-rgb), 0.2);
+}
+
+.form-hint-scribo {
+    font-size: 0.75rem;
+    color: var(--graphite-400);
+}
+
+[data-theme="scribo-dark"] .form-hint-scribo {
+    color: var(--graphite-500);
+}
+
+/* Textarea */
+.form-textarea-scribo {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* ============================================
+   S5. Utility Classes
+   ============================================ */
+
+/* Gradient Text */
+.text-gradient-scribo {
+    background: linear-gradient(135deg, 
+        var(--blueprint-blue) 0%, 
+        var(--mentor-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+[data-theme="scribo-dark"] .text-gradient-scribo {
+    background: linear-gradient(135deg, 
+        var(--blueprint-blue-400) 0%, 
+        var(--mentor-purple-400) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Loading Spinner */
+.spinner-scribo {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--slate-border);
+    border-top-color: var(--blueprint-blue);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+[data-theme="scribo-dark"] .spinner-scribo {
+    border-color: var(--slate-border-dark);
+    border-top-color: var(--blueprint-blue-400);
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Transition Utilities */
+.transition-scribo {
+    transition: all var(--duration-normal) var(--ease-out);
+}
+
+.transition-quick {
+    transition: all var(--duration-quick) var(--ease-out);
+}
+
+.transition-slow {
+    transition: all var(--duration-slow) var(--ease-out);
+}
+
+
+/* ============================================
+   S6. Header - Glass Morphism
+   ============================================ */
+
+.scribo-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    
+    /* Glass morphism */
+    background: rgba(250, 248, 245, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    border-bottom: 1px solid var(--slate-border);
+    
+    padding: var(--space-2) var(--space-4);
+}
+
+[data-theme="scribo-dark"] .scribo-header {
+    background: rgba(10, 10, 10, 0.85);
+    border-bottom-color: var(--slate-border-dark);
+}
+
+.scribo-header-content {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+/* Logo */
+.scribo-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+    
+    transition: transform var(--duration-quick) var(--ease-out);
+}
+
+.scribo-logo:hover {
+    transform: translateX(2px);
+}
+
+.scribo-logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    
+    background: linear-gradient(135deg, 
+        var(--blueprint-blue) 0%, 
+        var(--mentor-purple) 100%);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    color: white;
+    font-size: 24px;
+    
+    box-shadow: 0 2px 8px rgba(var(--blueprint-blue-rgb), 0.3);
+}
+
+[data-theme="scribo-dark"] .scribo-logo-icon {
+    box-shadow: 0 2px 8px rgba(var(--blueprint-blue-rgb), 0.5);
+}
+
+.scribo-logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.scribo-logo-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink-black);
+    line-height: 1;
+}
+
+[data-theme="scribo-dark"] .scribo-logo-name {
+    color: var(--parchment-white);
+}
+
+.scribo-logo-tagline {
+    font-size: 0.75rem;
+    color: var(--graphite-400);
+    line-height: 1;
+}
+
+[data-theme="scribo-dark"] .scribo-logo-tagline {
+    color: var(--graphite-500);
+}
+
+/* Mobile: Hide tagline */
+@media (max-width: 640px) {
+    .scribo-logo-tagline {
+        display: none;
+    }
+}
+
+/* Header Actions */
+.scribo-header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* Theme Toggle */
+.scribo-theme-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    
+    border: 1px solid var(--slate-border);
+    background: transparent;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    color: var(--graphite-600);
+    cursor: pointer;
+    
+    transition: 
+        background-color var(--duration-quick),
+        border-color var(--duration-quick),
+        color var(--duration-quick);
+}
+
+.scribo-theme-toggle:hover {
+    background-color: rgba(var(--blueprint-blue-rgb), 0.05);
+    border-color: var(--blueprint-blue);
+    color: var(--blueprint-blue);
+}
+
+[data-theme="scribo-dark"] .scribo-theme-toggle {
+    border-color: var(--slate-border-dark);
+    color: var(--graphite-300);
+}
+
+[data-theme="scribo-dark"] .scribo-theme-toggle:hover {
+    background-color: rgba(var(--blueprint-blue-rgb), 0.1);
+    border-color: var(--blueprint-blue-400);
+    color: var(--blueprint-blue-400);
+}
+
+
+/* ============================================
+   S7. Sidebar Navigation
+   ============================================ */
+
+.scribo-sidebar {
+    width: 280px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    
+    background: var(--parchment-50);
+    border-right: 1px solid var(--slate-border);
+    
+    padding: var(--space-4) var(--space-3);
+    overflow-y: auto;
+    
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+[data-theme="scribo-dark"] .scribo-sidebar {
+    background: var(--midnight-950);
+    border-right-color: var(--slate-border-dark);
+}
+
+/* Sidebar Logo */
+.scribo-sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+/* Navigation */
+.scribo-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Nav Section */
+.scribo-nav-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.scribo-nav-section-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    
+    margin-bottom: var(--space-2);
+    padding-left: var(--space-2);
+}
+
+.scribo-nav-section-icon {
+    font-size: 1rem;
+}
+
+.scribo-nav-section-title {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--graphite-400);
+}
+
+[data-theme="scribo-dark"] .scribo-nav-section-title {
+    color: var(--graphite-500);
+}
+
+/* Nav Item */
+.scribo-nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    
+    padding: var(--space-2) var(--space-2);
+    border-radius: 10px;
+    
+    font-size: 0.938rem;
+    font-weight: 500;
+    color: var(--graphite-600);
+    text-decoration: none;
+    
+    position: relative;
+    
+    transition: 
+        background-color var(--duration-quick),
+        color var(--duration-quick);
+}
+
+/* Active Accent Bar */
+.scribo-nav-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    
+    width: 3px;
+    height: 0;
+    border-radius: 0 3px 3px 0;
+    
+    background: var(--blueprint-blue);
+    
+    transition: height var(--duration-normal) var(--ease-spring);
+}
+
+.scribo-nav-item:hover {
+    background-color: rgba(var(--blueprint-blue-rgb), 0.05);
+    color: var(--blueprint-blue);
+}
+
+.scribo-nav-item.active {
+    color: var(--blueprint-blue);
+    font-weight: 600;
+}
+
+.scribo-nav-item.active::before {
+    height: 24px;
+}
+
+[data-theme="scribo-dark"] .scribo-nav-item {
+    color: var(--graphite-300);
+}
+
+[data-theme="scribo-dark"] .scribo-nav-item:hover {
+    background-color: rgba(var(--blueprint-blue-rgb), 0.1);
+    color: var(--blueprint-blue-400);
+}
+
+[data-theme="scribo-dark"] .scribo-nav-item.active {
+    color: var(--blueprint-blue-400);
+}
+
+[data-theme="scribo-dark"] .scribo-nav-item.active::before {
+    background: var(--blueprint-blue-400);
+}
+
+/* Material Symbol Icons in Nav */
+.scribo-nav-item .material-symbols-rounded {
+    font-size: 20px;
+}
+
+/* Scrollbar for Sidebar */
+.scribo-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scribo-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scribo-sidebar::-webkit-scrollbar-thumb {
+    background: var(--slate-border);
+    border-radius: 3px;
+}
+
+.scribo-sidebar::-webkit-scrollbar-thumb:hover {
+    background: var(--graphite-400);
+}
+
+/* Custom Scrollbar for Content Areas */
+.scribo-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.scribo-scrollbar::-webkit-scrollbar-track {
+    background: var(--parchment-100);
+    border-radius: 4px;
+}
+
+.scribo-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--graphite-400);
+    border-radius: 4px;
+    border: 2px solid var(--parchment-100);
+}
+
+.scribo-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--graphite-500);
+}
+
+[data-theme="scribo-dark"] .scribo-scrollbar::-webkit-scrollbar-track {
+    background: var(--midnight-900);
+}
+
+[data-theme="scribo-dark"] .scribo-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--graphite-600);
+    border-color: var(--midnight-900);
+}
+
+[data-theme="scribo-dark"] .scribo-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--graphite-500);
 }
 

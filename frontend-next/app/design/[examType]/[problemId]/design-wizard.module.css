@@ -1,0 +1,130 @@
+.layout {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid #1f1f1f;
+  border-radius: 14px;
+  padding: 16px;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fafafa;
+  text-wrap: balance;
+}
+
+.cardMeta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #a1a1aa;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+.summaryTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.label {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.input {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+  background: #0f0f0f;
+  color: #e4e4e7;
+  font-size: 13px;
+}
+
+.textarea {
+  min-height: 140px;
+  border: 1px solid #2a2a2a;
+  background: #0f0f0f;
+  color: #e4e4e7;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  resize: vertical;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardFooter {
+  border-top: 1px solid #1f1f1f;
+  padding-top: 12px;
+}
+
+.primaryButton {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #10b981;
+  background: #10b981;
+  color: #02160f;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+  color: #e4e4e7;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.loading {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #1f1f1f;
+  background: #0a0a0a;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.error {
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  background: rgba(185, 28, 28, 0.12);
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #fca5a5;
+  font-size: 12px;
+}
+
+.primaryButton:focus-visible,
+.secondaryLink:focus-visible,
+.input:focus-visible,
+.textarea:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}

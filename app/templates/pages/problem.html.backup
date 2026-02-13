@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+
+{% block head_scripts %}
+<script defer src="/static/js/timer.js"></script>
+<script defer src="/static/js/problem.js"></script>
+{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+{% endblock %}
+
+{% block main_class %}flex-1 p-2 lg:p-4 w-full max-w-[98%] mx-auto{% endblock %}
+
+{% block timer %}
+<!-- タイマーコンポーネント（Alpine.js） -->
+<div x-data="examTimer({{ 120 }})" x-init="init()" class="flex items-center gap-2">
+    <template x-if="!isRunning && remainingSeconds === totalSeconds">
+        <button @click="start()" class="btn-primary-scribo gap-2">
+            <span class="material-symbols-rounded text-lg">timer</span>
+            タイマー開始
+        </button>
+    </template>
+    
+    <template x-if="isRunning || remainingSeconds < totalSeconds">
+        <div 
+            class="flex items-center gap-3 px-4 py-2 rounded-xl backdrop-blur-md transition-all duration-200"
+            :class="{
+                'bg-error-red/10 border border-error-red/30 animate-pulse': remainingSeconds <= 60,
+                'bg-warning-amber/10 border border-warning-amber/30': remainingSeconds > 60 && remainingSeconds <= 300,
+                'bg-blueprint-blue/10 border border-blueprint-blue/30': remainingSeconds > 300
+            }">
+            <span 
+                class="font-mono text-2xl font-semibold"
+                :class="{
+                    'text-error-red': remainingSeconds <= 60,
+                    'text-warning-amber': remainingSeconds > 60 && remainingSeconds <= 300,
+                    'text-blueprint-blue': remainingSeconds > 300
+                }"
+                x-text="formatTime(remainingSeconds)"></span>
+            <button 
+                @click="toggle()" 
+                class="btn-icon-scribo"
+                x-text="isRunning ? 'pause' : 'play_arrow'"
+                :class="isRunning ? 'material-symbols-rounded' : 'material-symbols-rounded'">
+            </button>
+            <button @click="reset()" class="btn-icon-scribo material-symbols-rounded">refresh</button>
+        </div>
+    </template>
+</div>
+{% endblock %}
+
+{% block content %}
+<div 
+    x-data="problemViewer('{{ exam_type }}', '{{ problem_id }}')" 
+    x-init="init()"
+    class="h-[calc(100vh-6rem)] flex flex-col gap-2">
+    
+    <!-- ローディング状態 -->
+    <template x-if="loading">
+        <div class="flex justify-center items-center h-full">
+            <span class="loading loading-spinner loading-lg text-primary"></span>
+        </div>
+    </template>
+    
+    <!-- エラー状態 -->
+    <template x-if="error">
+        <div class="alert bg-error-container text-on-error-container rounded-xl">
+            <span class="material-symbols-rounded">error</span>
+            <span x-text="error"></span>
+            <a href="/" class="btn btn-sm btn-ghost">一覧に戻る</a>
+        </div>
+    </template>
+    
+    <!-- メインコンテンツ -->
+    <template x-if="!loading && !error && problem">
+        <div class="h-full">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 h-full">
+                <!-- 左カラム: 問題文 -->
+                <div class="scribo-card flex flex-col h-full overflow-hidden">
+                    <div class="px-6 py-4 border-b border-parchment-200 dark:border-midnight-800 bg-gradient-to-r from-blueprint-blue/5 to-blueprint-purple/5 sticky top-0 z-10 flex justify-between items-start">
+                        <div class="flex-1">
+                            <h2 class="text-h4 font-bold text-ink-black dark:text-parchment-white mb-1" x-text="problem.title"></h2>
+                            <p class="text-body-sm text-ink-600 dark:text-parchment-400 flex items-center gap-1">
+                                <span class="material-symbols-rounded text-sm">calendar_today</span>
+                                <span x-text="problem.year_term"></span>
+                            </p>
+                        </div>
+                        <!-- アクションボタン -->
+                        <div class="flex gap-2">
+                            <a :href="'/design/' + examType + '/' + problemId" class="btn-secondary-scribo">
+                                <span class="material-symbols-rounded">architecture</span>
+                                設計する
+                            </a>
+                            <!-- ヘルプボタン -->
+                            <div class="dropdown dropdown-end">
+                                <label tabindex="0" class="btn-icon-scribo">
+                                    <span class="material-symbols-rounded">lightbulb</span>
+                                </label>
+                                <div tabindex="0" class="dropdown-content z-[100] scribo-card shadow-xl w-72 p-4">
+                                    <h3 class="text-h5 font-bold text-blueprint-blue mb-3 flex items-center gap-2">
+                                        <span class="material-symbols-rounded">tips_and_updates</span>
+                                        論述のコツ
+                                    </h3>
+                                    <ul class="text-body-sm space-y-2 text-ink-600 dark:text-parchment-400">
+                                        <li class="flex gap-2 items-start">
+                                            <span class="material-symbols-rounded text-sm text-blueprint-blue mt-0.5">menu_book</span>
+                                            <span>問題文を最後まで読み、要求を把握する</span>
+                                        </li>
+                                        <li class="flex gap-2 items-start">
+                                            <span class="material-symbols-rounded text-sm text-blueprint-blue mt-0.5">target</span>
+                                            <span>設問ごとに「何を答えるか」を明確に</span>
+                                        </li>
+                                        <li class="flex gap-2 items-start">
+                                            <span class="material-symbols-rounded text-sm text-blueprint-blue mt-0.5">edit</span>
+                                            <span>具体的な数値・事例を盛り込む</span>
+                                        </li>
+                                        <li class="flex gap-2 items-start">
+                                            <span class="material-symbols-rounded text-sm text-blueprint-blue mt-0.5">schedule</span>
+                                            <span>設問アに30分、イに50分、ウに40分が目安</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-y-auto p-6 scribo-scrollbar bg-parchment-50 dark:bg-midnight-950">
+                        <div class="prose prose-sm dark:prose-invert max-w-none" x-html="formatContent(problem.problem_content)"></div>
+                            
+                            <!-- 設問一覧 -->
+                            <div class="divider text-body-sm text-ink-600 dark:text-parchment-400 my-6">設問</div>
+                            <template x-for="(content, key) in problem.problem_question" :key="key">
+                                <div class="mb-4 scribo-card-nested">
+                                    <h4 class="text-body font-bold text-blueprint-blue mb-2" x-text="key"></h4>
+                                    <p class="text-body-sm text-ink-600 dark:text-parchment-400" x-text="content"></p>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                
+                <!-- 右カラム: 回答入力 -->
+                <div class="scribo-card overflow-hidden h-full flex flex-col">
+                    <div class="flex flex-col h-full">
+                        <!-- ヘッダーとヘルプ -->
+                        <div class="px-6 py-4 border-b border-parchment-200 dark:border-midnight-800 flex justify-between items-center">
+                            <span class="text-body font-semibold text-ink-black dark:text-parchment-white">回答入力</span>
+                            <div class="flex items-center gap-2">
+                                <!-- 保存状態表示 -->
+                                <div class="text-body-sm text-ink-600 dark:text-parchment-400 transition-opacity duration-500" 
+                                     :class="{'opacity-100': isSaving || lastSavedAt, 'opacity-0': !isSaving && !lastSavedAt}">
+                                    <span x-show="isSaving" class="flex items-center gap-1">
+                                        <div class="scribo-spinner !w-3 !h-3"></div> 保存中...
+                                    </span>
+                                    <span x-show="!isSaving && lastSavedAt" x-text="'保存: ' + (lastSavedAt ? new Date(lastSavedAt).toLocaleTimeString() : '')"></span>
+                                </div>
+                                
+                                <!-- 手動保存ボタン -->
+                                <button @click="saveDraft()" class="btn-icon-scribo" :disabled="isSaving">
+                                    <span class="material-symbols-rounded">save</span>
+                                </button>
+
+                                <div class="tooltip tooltip-left" data-tip="回答は自動保存されます。ページを離れても続きから再開できます。">
+                                    <span class="scribo-badge scribo-badge-success flex items-center gap-1">
+                                        <span class="material-symbols-rounded text-xs">check_circle</span>
+                                        自動保存
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 全体進捗バー -->
+                        <div class="px-6 py-3 bg-parchment-50 dark:bg-midnight-900">
+                            <div class="flex gap-2 mb-2">
+                                <template x-for="q in ['設問ア', '設問イ', '設問ウ']" :key="q">
+                                    <div 
+                                        class="flex-1 h-2 rounded-full transition-all duration-500"
+                                        :class="isQuestionComplete(q) ? 'bg-progress-green' : 'bg-graphite-300 dark:bg-midnight-800'">
+                                    </div>
+                                </template>
+                            </div>
+                            <p class="text-body-sm text-center text-ink-600 dark:text-parchment-400">
+                                <span x-text="getCompletedCount()"></span>/3 設問完了
+                            </p>
+                        </div>
+                        
+                        <!-- タブ -->
+                        <div class="flex gap-1 p-2 bg-parchment-100 dark:bg-midnight-900 border-b border-parchment-200 dark:border-midnight-800">
+                            <template x-for="(_, key) in answers" :key="key">
+                                <button 
+                                    @click="activeTab = key"
+                                    :class="activeTab === key ? 'btn-primary-scribo' : 'btn-ghost-scribo'"
+                                    class="flex-1 gap-2 transition-all">
+                                    <span x-text="key"></span>
+                                    <!-- 完了チェックマーク -->
+                                    <span 
+                                        x-show="isQuestionComplete(key)"
+                                        class="text-progress-green material-symbols-rounded text-sm"
+                                        x-transition:enter="transition ease-out duration-300"
+                                        x-transition:enter-start="opacity-0 scale-50"
+                                        x-transition:enter-end="opacity-100 scale-100">check_circle</span>
+                                    <span 
+                                        class="scribo-badge scribo-badge-secondary text-xs"
+                                        :class="{
+                                            'scribo-badge-success': isQuestionComplete(key),
+                                            'scribo-badge-warning': getWordCount(key) > 0 && !isQuestionComplete(key)
+                                        }"
+                                        x-text="getWordCount(key) + '字'">>
+                                    </span>
+                                </button>
+                            </template>
+                        </div>
+                        
+                        <!-- 回答入力エリア -->
+                        <div class="flex-1 flex flex-col overflow-hidden min-h-[400px]">
+                            <template x-for="key in ['設問ア', '設問イ', '設問ウ']" :key="key">
+                                <div x-show="activeTab === key" class="flex-1 flex flex-col h-full w-full p-4 bg-base-100">
+                                    <!-- 文字数ガイド -->
+                                    <div class="flex justify-between items-center mb-2 text-sm">
+                                        <span class="text-base-content/70">
+                                        目安: <span x-text="getWordLimit(key)" class="text-base-content"></span>
+                                    </span>
+                                    <span 
+                                        :class="getWordCountBadgeClass(key)"
+                                        class="font-mono text-base-content">
+                                        <span x-text="getWordCount(key)"></span> 文字
+                                    </span>
+                                </div>
+                                
+                                <!-- あと○文字メッセージ / 達成メッセージ -->
+                                <div class="mb-2 text-center">
+                                    <template x-if="getRemainingWords(key) > 0">
+                                        <span class="text-sm text-warning font-medium animate-pulse">
+                                            🎯 あと <span x-text="getRemainingWords(key)" class="font-bold"></span> 文字で目標達成！
+                                        </span>
+                                    </template>
+                                    <template x-if="getRemainingWords(key) <= 0 && !isOverLimit(key)">
+                                        <span 
+                                            class="text-sm text-success font-medium"
+                                            x-transition:enter="transition ease-out duration-500"
+                                            x-transition:enter-start="opacity-0 transform scale-90"
+                                            x-transition:enter-end="opacity-100 transform scale-100">
+                                            🎉 目標達成！素晴らしい！
+                                        </span>
+                                    </template>
+                                    <template x-if="isOverLimit(key)">
+                                        <span class="text-sm text-error font-medium">
+                                            ⚠️ <span x-text="getOverWords(key)"></span> 文字オーバー（要調整）
+                                        </span>
+                                    </template>
+                                </div>
+                                
+                                <!-- ツールバー -->
+                                <div class="flex justify-end mb-2">
+                                    <button @click="previewMode = !previewMode" class="btn btn-xs btn-ghost gap-1">
+                                        <span class="material-symbols-rounded text-sm" x-text="previewMode ? 'edit' : 'visibility'"></span>
+                                        <span x-text="previewMode ? '編集に戻る' : 'プレビュー'"></span>
+                                    </button>
+                                </div>
+
+                                <!-- エディタ/プレビュー -->
+                                <div class="flex-1 relative flex flex-col min-h-[300px]">
+                                    <textarea 
+                                        x-show="!previewMode"
+                                        x-model="answers[key]"
+                                        @input="saveToLocalStorage()"
+                                        class="textarea textarea-bordered rounded-md flex-1 w-full resize-none font-mono text-sm leading-relaxed h-full"
+                                        :placeholder="key + 'の回答を入力してください... (Markdown対応)'">
+                                    </textarea>
+                                    <div 
+                                        x-show="previewMode"
+                                        class="flex-1 w-full p-4 border border-base-200 rounded-lg overflow-y-auto bg-base-100 prose prose-sm max-w-none h-full"
+                                        x-html="renderMarkdown(answers[key])">
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <!-- 送信ボタン -->
+                    <div class="p-4 border-t border-base-200 bg-base-100/50">
+                        <p class="text-xs text-base-content/60 mb-3 text-center">
+                            💡 送信後、AIが8つの観点であなたの回答を評価します（約60-90秒）
+                        </p>
+                        <button 
+                            @click="submitAnswer()"
+                            :disabled="submitting"
+                            class="btn-gradient w-full">
+                            <template x-if="submitting">
+                                <span class="loading loading-spinner loading-sm"></span>
+                            </template>
+                            <span x-text="submitting ? '送信中...' : '回答を送信して採点'"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- 時間切れダイアログ -->
+<dialog id="timeup-dialog" class="modal">
+    <div class="modal-box rounded-2xl">
+        <h3 class="font-bold text-lg">⏰ 制限時間終了</h3>
+        <p class="py-4">試験時間が終了しました。回答を送信しますか？</p>
+        <div class="modal-action">
+            <button class="btn btn-ghost rounded-xl" onclick="document.getElementById('timeup-dialog').close()">
+                続ける
+            </button>
+            <button class="btn-gradient" onclick="Alpine.store('problem').submitAnswer()">
+                送信する
+            </button>
+        </div>
+    </div>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/timer.js"></script>
+<script src="/static/js/problem.js"></script>
+{% endblock %}

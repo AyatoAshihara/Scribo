@@ -12,7 +12,7 @@ import uuid
 from datetime import datetime
 import json
 
-from config import get_settings
+from app.config import get_settings
 
 router = APIRouter()
 settings = get_settings()

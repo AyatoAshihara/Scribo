@@ -2,8 +2,8 @@ import requests
 import json
 import sys
 
-BASE_URL = "http://127.0.0.1:8002"
-EXAM_ID = "test-exam-verification"
+BASE_URL = "http://scribo-alb-760941679.ap-northeast-1.elb.amazonaws.com"
+EXAM_ID = "test-exam-verification-live"
 
 def run_test():
     print(f"Testing against {BASE_URL}...")

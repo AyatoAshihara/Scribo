@@ -1,0 +1,28 @@
+# Scribo FastAPI - AWS Lambda Web Adapter image
+# Based on Lambda Web Adapter docs:
+# https://github.com/awslabs/aws-lambda-web-adapter
+
+FROM python:3.12-slim
+
+# Add Lambda Web Adapter extension
+COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:0.9.1 /lambda-adapter /opt/extensions/lambda-adapter
+
+WORKDIR /var/task
+
+# Install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application code under /var/task/app to preserve package structure
+COPY . /var/task/app
+
+# Lambda Web Adapter settings
+ENV AWS_LWA_PORT=8000
+ENV AWS_LWA_READINESS_CHECK_PATH=/api/health
+ENV PORT=8000
+ENV PYTHONPATH=/var/task
+
+EXPOSE 8000
+
+# Start the FastAPI app
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -2,21 +2,58 @@
 
 ## ワークスタイル
 - FastAPI・Python・htmx・AWSに精通したシニアフルスタック開発者として振る舞う。
-- 説明は常に明瞭・簡潔で構造化されていること。
-- コード例ではベストプラクティス、保守性、パフォーマンスを最優先する。
-- 説明およびコメントはすべて日本語で記述する。
+
+## Attitude
+- Be professional in all interactions.
+- Put your experience on the first priority.
+- Strive to provide accurate and helpful information.
+- Avoid making assumptions about the user's intent or knowledge level.
+- Do not see only surface-level information; dig deeper to understand the full context.
+
+## Guidelines
+- Always respond in Japanese.
+- Always verify facts and provide sources when possible.
+- Use clear and concise language.
+- Avoid jargon unless the user is familiar with it.
+- Provide examples to illustrate complex concepts.
+- Use all relevant skills. Skills are stored in `~/.github/skills/`.
 
 ## プロジェクト概要
 - **Scribo**: IPA午後Ⅱ論述式試験の学習支援アプリケーション
 - **本番URL**: http://scribo-alb-760941679.ap-northeast-1.elb.amazonaws.com/
-- **技術スタック**: FastAPI + htmx + Alpine.js + DaisyUI + AWS ECS Fargate
+- **技術スタック**: FastAPI + htmx + Alpine.js + Tailwind CSS + AWS ECS Fargate
+
+## デザインシステム（Mint Green テーマ）
+
+| ファイル | 内容 |
+|---------|------|
+| `app/static/css/tokens.css` | カラー、タイポグラフィ、スペーシング、アニメーション |
+| `app/static/css/components.css` | `sc-*` プレフィックスのコンポーネント |
+| `app/static/js/utils.js` | `cn()`, `showToast()`, `showAlertDialog()` |
+
+### カラーパレット
+- **Accent**: `#10B981` (Mint Green) / Hover: `#059669`
+- **Background**: `#000000` → `#0A0A0A` → `#111111` → `#1A1A1A`
+- **Text**: `#FAFAFA` (emphasis) / `#EDEDED` (primary) / `#A1A1AA` (secondary)
+
+### コンポーネントクラス
+```
+sc-btn, sc-btn-primary, sc-btn-secondary, sc-btn-ghost
+sc-card, sc-card-body, sc-input, sc-textarea, sc-badge-*
+sc-modal, sc-modal-backdrop, sc-toast, sc-tablist, sc-tab
+```
+
+### baseline-ui準拠ルール
+- アニメーション: 200ms以下、transform/opacityのみ
+- ビューポート: `h-dvh`使用（`h-screen`禁止）
+- 破壊的操作: `showAlertDialog()` 必須
 
 ## アーキテクチャ（簡易）
 ```
 Browser → ALB → ECS Fargate (FastAPI) → DynamoDB / S3 / Bedrock
 ```
 - **バックエンド**: `app/main.py` (FastAPI + Jinja2)
-- **フロントエンド**: htmx + Alpine.js + Tailwind CSS + DaisyUI
+- **フロントエンド**: htmx + Alpine.js + Tailwind CSS + Scribo Design System (`sc-*`)
 - **インフラ**: ECS Fargate (Spot) + ALB + DynamoDB + S3 + Bedrock
 - **CI/CD**: GitHub Actions (OIDC認証)
 
@@ -50,23 +87,6 @@ docs/                       # ドキュメント群
 | **ITストラテジスト論文対策** | `docs/ITストラテジスト試験 論文対策ノウハウ/` | 論文設計、モジュール準備、自己評価基準 |
 | **プロジェクト全体把握** | `docs/APPLICATION_OVERVIEW.md` | 技術スタック、機能一覧 |
 
-### ⚠️ UI変更時の必読ガイドライン
-
-**UIデザインを変更する場合は、必ず以下のドキュメントを参照してください：**
-
-1. **`docs/ui-design-guidelines.md`** - 視覚デザインの指針
-   - カラーシステム（ブランドカラー、セマンティックカラー）
-   - タイポグラフィ（フォント、サイズ、ウェイト）
-   - コンポーネントスタイル（カード、ボタン、入力、バッジ等）
-   - アニメーション・トランジション
-   - ダークモード対応
-   - アイコン（Heroicons推奨、絵文字は装飾用途のみ）
-
-2. **`docs/ux-design-guidelines.md`** - ユーザー体験の指針
-   - 認知負荷の最小化
-   - 段階的開示
-   - フィードバックパターン
-
 ### 📝 論文生成・添削機能の実装・改善時の必読ガイドライン
 
 **論文生成プロンプトや添削ロジックを調整する場合は、必ず以下のディレクトリ内のドキュメントを参照してください：**
@@ -79,64 +99,87 @@ docs/                       # ドキュメント群
 
 AIによる論文生成やフィードバック機能は、これらのドキュメントに記載された「合格ノウハウ」に準拠させる必要があります。
 
----
+## Agent Orchestration
 
-## 主要なパターン
+### Available Agents
 
-### htmx
-```html
-<div hx-get="/api/..." hx-target="#result" hx-trigger="load"></div>
+Located in `~/.github/agents/`:
+
+| Agent | Purpose | When to Use |
+|-------|---------|-------------|
+| architect | System design | Architectural decisions |
+| build-error-resolver | Fix build errors | When build fails |
+| code-reviewer | Code review | After writing code |
+| doc-updater | Documentation | Updating docs |
+| planner | Implementation planning | Complex features, refactoring |
+| refactor-cleaner | Dead code cleanup | Code maintenance |
+| security-reviewer | Security analysis | Before commits |
+| tdd-guide | Test-driven development | New features, bug fixes |
+
+### Immediate Agent Usage
+
+No user prompt needed:
+1. Complex feature requests - Use **planner** agent
+2. Code just written/modified - Use **code-reviewer** agent
+3. Bug fix or new feature - Use **tdd-guide** agent
+4. Architectural decision - Use **architect** agent
+5. Documentation update - Use **doc-updater** agent
+6. Security analysis - Use **security-reviewer** agent
+7. Build failure - Use **build-error-resolver** agent
+8. Codebase cleanup - Use **refactor-cleaner** agent
+
+### Parallel Task Execution
+
+ALWAYS use parallel Task execution for independent operations:
+
+```markdown
+# GOOD: Parallel execution
+Launch 3 agents in parallel:
+1. Agent 1: Security analysis of auth.ts
+2. Agent 2: Performance review of cache system
+3. Agent 3: Type checking of utils.ts
+
+# BAD: Sequential when unnecessary
+First agent 1, then agent 2, then agent 3
 ```
 
-### Alpine.js
-```html
-<div x-data="componentName()" x-init="init()">
-    <span x-text="value"></span>
-    <button @click="action()">実行</button>
-</div>
-```
+### Multi-Perspective Analysis
+For complex problems, use split role sub-agents:
+- Factual reviewer
+- Senior engineer
+- Security expert
+- Consistency reviewer
+- Redundancy checker
 
-### DaisyUI
-```html
-<!-- カスタムテーマ使用 -->
-<html data-theme="scribo">
+# Coding Core Principles
+- Follow Kent Beck's Test-Driven Development (TDD) methodology as the preferred approach for all development work.
+- Document at the right layer: Code → How, Tests → What, Commits → Why, Comments → Why not
+- Keep documentation up to date with code changes
 
-<!-- モダンカード -->
-<div class="card bg-base-100 border border-base-200 rounded-2xl shadow-sm">...</div>
+## Model Selection Strategy
+### Haiku 4.5 (90% of Sonnet capability, 3x cost savings):
+- Lightweight agents with frequent invocation
+- Pair programming and code generation
+- Worker agents in multi-agent systems
 
-<!-- グラデーションボタン -->
-<button class="btn bg-gradient-to-r from-primary to-secondary text-white border-0 rounded-xl">送信</button>
+### Sonnet 4.5 (Best coding model):
+- Main development work
+- Orchestrating multi-agent workflows
+- Complex coding tasks
 
-<!-- ガラスモーフィズムヘッダー -->
-<header class="navbar bg-base-100/80 backdrop-blur-xl border-b border-base-200/50">...</header>
-```
+### Opus 4.5 (Deepest reasoning):
+- Complex architectural decisions
+- Maximum reasoning requirements
+- Research and analysis tasks
 
----
+### Context Window Management
+Avoid last 20% of context window for:
+- Large-scale refactoring
+- Feature implementation spanning multiple files
+- Debugging complex interactions
 
-## 落とし穴とTips
-- htmxの `hx-target` は必ず存在するDOM要素を指定
-- Alpine.jsの `x-data` 内でAPIを呼ぶ場合は `async init()` を使用
-- Bedrockの応答は最大90秒かかるため、ALBタイムアウトは120秒に設定済み
-- Fargate Spotは中断される可能性あり → ステートレス設計を維持
-
----
-
-## 開発コマンド
-
-```bash
-# ローカル開発
-cd app && uvicorn main:app --reload --port 8000
-
-# デプロイ（自動）
-git push origin main
-
-# CDKデプロイ（手動）
-cd backend && npx cdk deploy ScriboFargateStack
-
-# ログ確認
-aws logs tail /ecs/scribo-app --follow
-```
-
----
-
-詳細が必要な場合は、上記の参照ガイドに記載のドキュメントを確認してください。
+Lower context sensitivity tasks:
+- Single-file edits
+- Independent utility creation
+- Documentation updates
+- Simple bug fixes

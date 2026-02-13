@@ -4,7 +4,7 @@
 
 このドキュメントでは、Scriboアプリケーションのデプロイ手順を説明します。
 
-**本番URL:** http://scribo-alb-760941679.ap-northeast-1.elb.amazonaws.com/
+**本番URL:** https://gnpppkfnea.ap-northeast-1.awsapprunner.com
 
 ---
 
@@ -16,7 +16,7 @@ GitHub Actionsによる自動CI/CDパイプラインが設定されています�
 
 | トリガー | 対象ファイル | 処理 |
 |---------|-------------|------|
-| `main` push | `app/**` | Docker ビルド → ECR → ECS |
+| `main` push | `app/**` | Docker ビルド → ECR → App Runner |
 | `main` push | `backend/lib/**` | CDK deploy |
 
 **手順:**
@@ -68,8 +68,8 @@ npx cdk deploy ScriboEcrStack
 # GitHub OIDCスタックをデプロイ
 npx cdk deploy ScriboGitHubOidcStack
 
-# Fargateスタックをデプロイ
-npx cdk deploy ScriboFargateStack
+# App Runnerスタックをデプロイ
+npx cdk deploy ScriboAppRunnerStack
 ```
 
 ### 2. GitHub Secretsの設定
@@ -146,10 +146,10 @@ DEBUG=true
 cd backend
 
 # 差分確認
-npx cdk diff ScriboFargateStack
+npx cdk diff ScriboAppRunnerStack
 
 # デプロイ
-npx cdk deploy ScriboFargateStack
+npx cdk deploy ScriboAppRunnerStack
 ```
 
 ### 主要なスタック
@@ -158,24 +158,16 @@ npx cdk deploy ScriboFargateStack
 |---------|------|------------|
 | ScriboEcrStack | ECRリポジトリ | 低（基本変更不要） |
 | ScriboGitHubOidcStack | GitHub OIDC認証 | 低 |
-| ScriboFargateStack | VPC, ECS, ALB | 高（サービス再起動） |
+| ScriboAppRunnerStack | App Runner Service | 高（サービス再デプロイ） |
 
 ---
 
 ## ロールバック
 
-### ECSタスク定義のロールバック
+### App Runnerのロールバック
 
-```bash
-# 過去のタスク定義を確認
-aws ecs list-task-definitions --family-prefix ScriboFargateStack
-
-# 特定のリビジョンに戻す
-aws ecs update-service \
-  --cluster scribo-cluster \
-  --service scribo-service \
-  --task-definition ScriboFargateStackScriboTaskDef699F64BA:3
-```
+App Runnerはデプロイ失敗時に自動的にロールバックします。
+手動で以前のバージョンに戻す場合は、Gitでコードを戻して再デプロイするか、AWSコンソールから以前のイメージタグを指定して更新します。
 
 ### Gitでのロールバック
 
@@ -194,10 +186,10 @@ git push origin main
 
 ### デプロイ失敗時
 
-1. **ECS Circuit Breaker発動**
+1. **App Runner ログ確認**
    ```bash
-   # タスクログを確認
-   aws logs tail /ecs/scribo-app --follow
+   # サービスログを確認（AWSコンソール推奨）
+   aws apprunner list-services
    ```
 
 2. **イメージプッシュ失敗**
@@ -207,7 +199,7 @@ git push origin main
    ```
 
 3. **ヘルスチェック失敗**
-   - ALBターゲットグループでステータス確認
+   - App Runner コンソールでイベントログを確認
    - `/health` エンドポイントが応答するか確認
 
 ### よくあるエラー
@@ -215,8 +207,8 @@ git push origin main
 | エラー | 原因 | 対処 |
 |-------|------|------|
 | `ResourceNotFoundException` | DynamoDBテーブル未作成 | テーブル名を確認 |
-| `AccessDeniedException` | IAM権限不足 | タスクロールを確認 |
-| `Bedrock timeout` | 採点処理が120秒超過 | ALBタイムアウト確認 |
+| `AccessDeniedException` | IAM権限不足 | インスタンスロールを確認 |
+| `Bedrock timeout` | 採点処理がタイムアウト | App Runnerタイムアウト確認 |
 | `S3 Access Denied` | S3読み取り権限なし | バケットポリシー確認 |
 
 ---
@@ -226,27 +218,16 @@ git push origin main
 ### サービス状態確認
 
 ```bash
-# ECSサービス状態
-aws ecs describe-services \
-  --cluster scribo-cluster \
-  --services scribo-service
+# App Runnerサービス一覧
+aws apprunner list-services
 
-# タスク一覧
-aws ecs list-tasks --cluster scribo-cluster
-
-# CloudWatch Logs
-aws logs tail /ecs/scribo-app --follow
+# サービス詳細
+aws apprunner describe-service --service-arn <SERVICE_ARN>
 ```
 
 ### 手動スケーリング
 
-```bash
-# タスク数を変更
-aws ecs update-service \
-  --cluster scribo-cluster \
-  --service scribo-service \
-  --desired-count 2
-```
+App Runnerは自動スケーリングされます。設定変更はCDKで行ってください。
 
 ---
 
@@ -259,9 +240,7 @@ aws ecs update-service \
 処理:
   1. Docker ビルド
   2. ECR にプッシュ
-  3. タスク定義を更新
-  4. ECS サービスをデプロイ
-  5. 安定化を待機
+  3. App Runner サービス更新 (Auto Deploy有効時は自動)
 ```
 
 ### cdk-deploy.yml

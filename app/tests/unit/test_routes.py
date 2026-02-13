@@ -27,6 +27,28 @@ class TestHealthCheck:
         assert data["app"] == "Scribo"
 
 
+class TestApiHealthCheck:
+    """API専用ヘルスチェックのテスト"""
+
+    @pytest.mark.unit
+    def test_api_health_check_returns_200(self, client):
+        """APIヘルスチェックが200を返すこと"""
+        response = client.get("/api/health")
+
+        assert response.status_code == 200
+
+    @pytest.mark.unit
+    def test_api_health_check_response_format(self, client):
+        """APIヘルスチェックのレスポンス形式が正しいこと"""
+        response = client.get("/api/health")
+        data = response.json()
+
+        assert "status" in data
+        assert data["status"] == "healthy"
+        assert "app" in data
+        assert data["app"] == "Scribo"
+
+
 class TestIndexPage:
     """トップページのテスト"""
     

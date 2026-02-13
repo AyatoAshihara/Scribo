@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 
+{% block head_scripts %}
+<script defer src="/static/js/result.js"></script>
+{% endblock %}
+
 {% block head %}
 <!-- 紙吹雪エフェクト用 -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -11,176 +15,230 @@
     x-init="init()"
     class="max-w-4xl mx-auto">
     
+    <!-- 戻るボタン（44x44px最小タップ領域確保） -->
+    <div class="mb-6">
+        <a href="/" class="inline-flex items-center gap-2 p-2 rounded-lg text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#2A2A2A] transition-all duration-150" aria-label="ダッシュボードに戻る">
+            <span class="material-symbols-rounded text-xl">arrow_back</span>
+            <span class="text-sm font-medium">ダッシュボードに戻る</span>
+        </a>
+    </div>
+    
     <!-- ローディング状態（労働の錯覚） -->
     <template x-if="loading">
-        <div class="flex flex-col justify-center items-center py-16">
-            <!-- ステップ表示 -->
-            <ul class="steps steps-vertical lg:steps-horizontal mb-8">
-                <li class="step" :class="loadingStep >= 1 ? 'step-primary' : ''">
-                    <span class="text-sm">回答受信</span>
-                </li>
-                <li class="step" :class="loadingStep >= 2 ? 'step-primary' : ''">
-                    <span class="text-sm">文章構成分析</span>
-                </li>
-                <li class="step" :class="loadingStep >= 3 ? 'step-primary' : ''">
-                    <span class="text-sm">8観点評価</span>
-                </li>
-                <li class="step" :class="loadingStep >= 4 ? 'step-primary' : ''">
-                    <span class="text-sm">スコア計算</span>
-                </li>
-            </ul>
-            
-            <!-- プログレスバー -->
-            <div class="w-64 mb-4">
-                <progress 
-                    class="progress progress-primary w-full" 
-                    :value="loadingProgress" 
-                    max="100">
-                </progress>
+        <div class="flex flex-col justify-center items-center py-20 animate-fade-in">
+            <!-- ステップインジケーター -->
+            <div class="flex items-center justify-center gap-2 mb-12">
+                <template x-for="(step, index) in ['回答受信', '文章構成分析', '8観点評価', 'スコア計算']" :key="index">
+                    <div class="flex items-center">
+                        <div 
+                            class="flex flex-col items-center transition-opacity duration-200"
+                            :class="loadingStep > index ? 'opacity-100' : 'opacity-30'">
+                            <div 
+                                class="w-10 h-10 rounded-full flex items-center justify-center mb-2 transition-colors duration-200"
+                                :class="loadingStep > index ? 'bg-accent text-white' : 'bg-[#2A2A2A] text-[#71717A]'">
+                                <span class="material-symbols-rounded text-xl" x-text="loadingStep > index ? 'check_circle' : 'radio_button_unchecked'"></span>
+                            </div>
+                            <span class="text-xs font-medium text-[#A1A1AA]" x-text="step"></span>
+                        </div>
+                        <div 
+                            x-show="index < 3" 
+                            class="w-12 h-0.5 mx-2 transition-colors duration-200"
+                            :class="loadingStep > index + 1 ? 'bg-accent' : 'bg-[#2A2A2A]'">
+                        </div>
+                    </div>
+                </template>
             </div>
             
-            <!-- ステップメッセージ -->
-            <p class="text-base-content/70 text-center" x-text="loadingMessage"></p>
+            <!-- プログレスバー -->
+            <div class="w-full max-w-md mb-6">
+                <div class="sc-progress">
+                    <div 
+                        class="sc-progress-bar"
+                        :style="{ transform: 'scaleX(' + (loadingProgress / 100) + ')' }">
+                    </div>
+                </div>
+                <p class="text-center text-sm text-[#71717A] mt-2 tabular-nums" x-text="loadingProgress + '%'"></p>
+            </div>
             
-            <!-- 豆知識 -->
-            <div class="mt-8 p-4 bg-surface-variant/30 rounded-2xl border border-outline/10 shadow-sm max-w-md">
-                <p class="text-sm text-on-surface-variant">
-                    💡 <span x-text="currentTip"></span>
-                </p>
+            <!-- ステータスメッセージ -->
+            <p class="text-[#EDEDED] text-center font-medium mb-8" x-text="loadingMessage"></p>
+            
+            <!-- 豆知識カード -->
+            <div class="sc-card max-w-lg">
+                <div class="sc-card-body p-4">
+                    <div class="flex items-start gap-3">
+                        <span class="material-symbols-rounded text-2xl text-accent">lightbulb</span>
+                        <div>
+                            <p class="text-xs font-semibold text-accent uppercase tracking-wider mb-1">豆知識</p>
+                            <p class="text-sm text-[#A1A1AA] text-pretty" x-text="currentTip"></p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </template>
     
     <!-- エラー状態 -->
     <template x-if="error">
-        <div class="alert bg-error-container text-on-error-container rounded-xl">
-            <span class="material-symbols-rounded">error</span>
-            <span x-text="error"></span>
-            <a href="/" class="btn btn-sm btn-ghost">一覧に戻る</a>
+        <div class="sc-empty">
+            <span class="material-symbols-rounded sc-empty-icon text-[#EF4444]">error</span>
+            <h3 class="sc-empty-title">エラーが発生しました</h3>
+            <p class="sc-empty-description" x-text="error"></p>
+            <a href="/" class="sc-btn sc-btn-secondary">一覧に戻る</a>
         </div>
     </template>
     
     <!-- 採点結果 -->
     <template x-if="!loading && !error && result">
-        <div class="space-y-6">
+        <div class="space-y-8 animate-fade-in">
             <!-- ヘッダー -->
             <div class="text-center">
-                <h1 class="text-3xl font-bold mb-2 text-primary">採点結果</h1>
-                <p class="text-base-content/70" x-text="'提出id: ' + submission_id"></p>
+                <h1 class="text-3xl font-bold text-[#FAFAFA] mb-3 text-balance">
+                    採点結果
+                </h1>
+                <p class="text-sm text-[#71717A]">
+                    提出ID: <code class="px-2 py-1 bg-[#1A1A1A] rounded font-mono text-xs" x-text="submission_id"></code>
+                </p>
             </div>
             
-            <!-- 総合スコアカード（段階的開示） -->
-            <div class="card bg-base-100 shadow-md rounded-3xl border border-base-200">
-                <div class="card-body items-center text-center">
-                    <!-- ランク表示（アニメーション付き） -->
-                    <div 
-                        class="radial-progress text-6xl font-bold transition-all duration-1000"
-                        :class="getRankColorClass(result.final_rank)"
-                        :style="'--value:' + (showDetails ? result.aggregate_score : 0) + '; --size: 12rem; --thickness: 1rem;'"
-                        role="progressbar"
-                        x-init="setTimeout(() => showDetails = true, 500)">
-                        <span 
-                            x-text="result.final_rank"
-                            class="animate-bounce"
-                            x-show="showDetails"
-                            x-transition:enter="transition ease-out duration-500"
-                            x-transition:enter-start="opacity-0 scale-50"
-                            x-transition:enter-end="opacity-100 scale-100"></span>
-                    </div>
-                    
-                    <h2 class="card-title mt-4 text-on-surface" x-show="showDetails" x-transition>
-                        総合スコア: <span x-text="result.aggregate_score.toFixed(1)"></span>点
-                    </h2>
-                    
-                    <!-- 合格/不合格メッセージ -->
-                    <template x-if="result.passed">
-                        <div class="space-y-2" x-show="showDetails" x-transition>
-                            <div class="badge bg-success-container text-on-success-container text-base gap-2 px-6 py-3 rounded-full">
-                                🎉 合格ライン達成！おめでとうございます！
-                            </div>
-                            <p class="text-success font-medium">あなたの努力が実を結びました！</p>
-                        </div>
-                    </template>
-                    
-                    <template x-if="!result.passed">
-                        <div class="space-y-2" x-show="showDetails" x-transition>
-                            <div class="badge-soft-info text-base gap-2 px-6 py-3">
-                                📚 もう少しで合格ラインです！
-                            </div>
-                            <p class="text-info font-medium">
-                                あと <span x-text="getPointsToPass()" class="font-bold"></span> 点で合格ライン！
-                                <br>次回はきっと達成できます💪
-                            </p>
-                        </div>
-                    </template>
-                    
-                    <!-- 詳細表示ボタン -->
-                    <button 
-                        @click="showDetailedResult = !showDetailedResult"
-                        class="btn btn-outline rounded-xl btn-sm mt-4"
-                        x-show="showDetails">
-                        <span x-text="showDetailedResult ? '詳細を隠す ▲' : '詳細を見る ▼'"></span>
-                    </button>
+            <!-- 総合スコアカード（ヒーロー表示） -->
+            <div 
+                class="sc-card text-center py-12"
+                :class="result.passed ? 'border-[#22C55E]' : 'border-[#EAB308]'">
+                
+                <!-- ランク表示（大きく目立つ） -->
+                <div 
+                    class="inline-flex items-center justify-center w-40 h-40 rounded-full mb-6 transition-all duration-200"
+                    :class="result.passed ? 'bg-[#22C55E]' : 'bg-[#EAB308]'"
+                    x-show="showDetails"
+                    x-transition:enter="transition ease-out duration-200"
+                    x-transition:enter-start="opacity-0 scale-95"
+                    x-transition:enter-end="opacity-100 scale-100"
+                    x-init="setTimeout(() => showDetails = true, 200)">
+                    <span 
+                        class="text-7xl font-black text-white"
+                        x-text="result.final_rank">
+                    </span>
                 </div>
-            </div>
-            
-            <!-- 設問別評価 -->
-            <div class="card-modern" x-show="showDetailedResult" x-transition>
-                <div class="card-body">
-                    <h3 class="card-title">設問別評価</h3>
-                    
-                    <div class="overflow-x-auto">
-                        <table class="table table-zebra">
-                            <thead>
-                                <tr>
-                                    <th>設問</th>
-                                    <th>ランク</th>
-                                    <th>スコア</th>
-                                    <th>文字数</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <template x-for="(breakdown, question) in result.question_breakdown" :key="question">
-                                    <tr>
-                                        <td x-text="question"></td>
-                                        <td>
-                                            <span 
-                                                class="badge"
-                                                :class="getRankColorClass(breakdown.level)"
-                                                x-text="breakdown.level">
-                                            </span>
-                                        </td>
-                                        <td x-text="breakdown.question_score + '点'"></td>
-                                        <td x-text="breakdown.word_count + '字'"></td>
-                                    </tr>
-                                </template>
-                            </tbody>
-                        </table>
+                
+                <!-- スコア表示 -->
+                <h2 
+                    class="text-2xl font-bold text-[#FAFAFA] mb-4 tabular-nums"
+                    x-show="showDetails" 
+                    x-transition>
+                    総合スコア: <span x-text="result.aggregate_score.toFixed(1)"></span>点
+                </h2>
+                
+                <!-- 合格/不合格メッセージ -->
+                <template x-if="result.passed">
+                    <div x-show="showDetails" x-transition>
+                        <div class="inline-flex items-center gap-2 px-6 py-3 bg-[rgba(34,197,94,0.1)] rounded-full mb-4">
+                            <span class="text-2xl">🎉</span>
+                            <span class="text-lg font-bold text-[#22C55E]">合格ライン達成！</span>
+                        </div>
+                        <p class="text-[#22C55E] font-medium">
+                            おめでとうございます！あなたの努力が実を結びました！
+                        </p>
                     </div>
-                </div>
+                </template>
+                
+                <template x-if="!result.passed">
+                    <div x-show="showDetails" x-transition>
+                        <div class="inline-flex items-center gap-2 px-6 py-3 bg-[rgba(234,179,8,0.1)] rounded-full mb-4">
+                            <span class="text-2xl">📚</span>
+                            <span class="text-lg font-bold text-[#EAB308]">もう少しです！</span>
+                        </div>
+                        <p class="text-[#A1A1AA] font-medium">
+                            あと <span class="text-xl font-bold text-[#EAB308] tabular-nums" x-text="getPointsToPass()"></span> 点で合格ライン！
+                            <br>次回はきっと達成できます💪
+                        </p>
+                    </div>
+                </template>
+                
+                <!-- 詳細表示ボタン -->
+                <button 
+                    @click="showDetailedResult = !showDetailedResult"
+                    class="sc-btn sc-btn-secondary mt-8"
+                    x-show="showDetails"
+                    x-transition>
+                    <span class="material-symbols-rounded" x-text="showDetailedResult ? 'expand_less' : 'expand_more'"></span>
+                    <span x-text="showDetailedResult ? '詳細を隠す' : '詳細を見る'"></span>
+                </button>
             </div>
             
-            <!-- 観点別評価 -->
-            <template x-for="(breakdown, question) in result.question_breakdown" :key="question">
-                <div class="card-modern" x-show="showDetailedResult" x-transition>
-                    <div class="card-body">
-                        <h3 class="card-title" x-text="question + 'の詳細評価'"></h3>
-                        
-                        <div class="space-y-3">
-                            <template x-for="score in breakdown.criteria_scores" :key="score.criterion">
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-sm font-medium" x-text="score.criterion"></span>
-                                        <span class="text-sm" x-text="score.points + '点'"></span>
+            <!-- 設問別評価サマリー -->
+            <div class="sc-card" x-show="showDetailedResult" x-transition>
+                <div class="sc-card-body">
+                    <h3 class="text-lg font-semibold text-[#FAFAFA] mb-6">
+                        設問別評価
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <template x-for="(breakdown, question) in result.question_breakdown" :key="question">
+                            <div class="p-4 bg-[#111111] border border-[#2A2A2A] rounded-lg">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-semibold text-[#FAFAFA]" x-text="question"></h4>
+                                    <span 
+                                        class="sc-badge text-base font-bold px-3 py-1"
+                                        :class="{
+                                            'sc-badge-success': breakdown.level === 'A',
+                                            'sc-badge-accent': breakdown.level === 'B',
+                                            'sc-badge-warning': breakdown.level === 'C',
+                                            'sc-badge-error': breakdown.level === 'D'
+                                        }"
+                                        x-text="breakdown.level">
+                                    </span>
+                                </div>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-[#71717A]">スコア</span>
+                                        <span class="font-mono font-bold text-[#FAFAFA] tabular-nums" x-text="breakdown.question_score.toFixed(1) + '点'"></span>
                                     </div>
-                                    <progress 
-                                        class="progress w-full"
-                                        :class="getProgressColor(score.points)"
-                                        :value="score.points" 
-                                        max="100">
-                                    </progress>
+                                    <div class="flex justify-between">
+                                        <span class="text-[#71717A]">文字数</span>
+                                        <span class="font-mono text-[#EDEDED] tabular-nums" x-text="breakdown.word_count + '字'"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 観点別詳細評価（アコーディオン） -->
+            <template x-for="(breakdown, question) in result.question_breakdown" :key="question">
+                <div class="sc-card" x-show="showDetailedResult" x-transition>
+                    <div class="sc-card-body">
+                        <h3 class="text-lg font-semibold text-[#FAFAFA] mb-6 flex items-center gap-2">
+                            <span class="material-symbols-rounded text-accent">analytics</span>
+                            <span x-text="question + 'の詳細評価'"></span>
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <template x-for="score in breakdown.criteria_scores" :key="score.criterion">
+                                <div class="p-4 bg-[#111111] border border-[#2A2A2A] rounded-lg">
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="font-semibold text-[#FAFAFA]" x-text="score.criterion"></span>
+                                        <span class="font-mono text-lg font-bold text-accent tabular-nums" x-text="score.points + '点'"></span>
+                                    </div>
+                                    
+                                    <!-- プログレスバー -->
+                                    <div class="sc-progress mb-2">
+                                        <div 
+                                            class="sc-progress-bar"
+                                            :class="{
+                                                'bg-[#22C55E]': score.points >= 80,
+                                                'bg-accent': score.points >= 60 && score.points < 80,
+                                                'bg-[#EAB308]': score.points >= 40 && score.points < 60,
+                                                'bg-[#EF4444]': score.points < 40
+                                            }"
+                                            :style="{ transform: 'scaleX(' + (score.points / 100) + ')' }">
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- コメント -->
                                     <template x-if="score.comment">
-                                        <p class="text-xs text-base-content/70 mt-1" x-text="score.comment"></p>
+                                        <p class="text-sm text-[#A1A1AA] leading-relaxed text-pretty" x-text="score.comment"></p>
                                     </template>
                                 </div>
                             </template>
@@ -190,60 +248,56 @@
             </template>
             
             <!-- 励ましメッセージ -->
-            <div class="card bg-gradient-hero rounded-2xl border border-base-200/50" x-show="showDetails" x-transition>
-                <div class="card-body text-center">
-                    <h3 class="card-title justify-center">🌟 今日の一言</h3>
-                    <p class="text-lg" x-text="getEncouragementMessage()"></p>
+            <div class="sc-card border-accent text-center" x-show="showDetails" x-transition>
+                <div class="sc-card-body py-10">
+                    <span class="material-symbols-rounded text-4xl text-accent mb-4">auto_awesome</span>
+                    <h3 class="text-lg font-semibold text-[#FAFAFA] mb-4">
+                        今日の一言
+                    </h3>
+                    <p class="text-[#A1A1AA] font-medium leading-relaxed max-w-2xl mx-auto text-pretty" x-text="getEncouragementMessage()"></p>
                 </div>
             </div>
             
             <!-- 次のステップガイド -->
-            <div class="card-modern" x-show="showDetails" x-transition>
-                <div class="card-body">
-                    <h3 class="card-title text-sm">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
-                        </svg>
+            <div class="sc-card" x-show="showDetails" x-transition>
+                <div class="sc-card-body">
+                    <h3 class="text-lg font-semibold text-[#FAFAFA] mb-6 flex items-center gap-2">
+                        <span class="material-symbols-rounded text-accent">next_plan</span>
                         次のステップ
                     </h3>
-                    <div class="grid gap-3 md:grid-cols-3">
-                        <div class="flex items-start gap-2 p-4 bg-base-200/50 rounded-xl border border-base-200 transition-all hover:shadow-sm">
-                            <span class="text-lg">📊</span>
-                            <div>
-                                <p class="font-semibold text-sm">評価を分析</p>
-                                <p class="text-xs text-base-content/70">8観点で低かった項目を確認</p>
-                            </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="p-6 bg-[#111111] border border-[#2A2A2A] rounded-lg flex flex-col items-center text-center">
+                            <span class="text-3xl mb-3">📊</span>
+                            <h4 class="font-semibold text-[#FAFAFA] mb-2">評価を分析</h4>
+                            <p class="text-sm text-[#71717A]">8観点で低かった項目を確認</p>
                         </div>
-                        <div class="flex items-start gap-2 p-4 bg-base-200/50 rounded-xl border border-base-200 transition-all hover:shadow-sm">
-                            <span class="text-lg">✍️</span>
-                            <div>
-                                <p class="font-semibold text-sm">弱点を補強</p>
-                                <p class="text-xs text-base-content/70">フィードバックを参考に改善</p>
-                            </div>
+                        <div class="p-6 bg-[#111111] border border-[#2A2A2A] rounded-lg flex flex-col items-center text-center">
+                            <span class="text-3xl mb-3">✍️</span>
+                            <h4 class="font-semibold text-[#FAFAFA] mb-2">弱点を補強</h4>
+                            <p class="text-sm text-[#71717A]">フィードバックを参考に改善</p>
                         </div>
-                        <div class="flex items-start gap-2 p-4 bg-base-200/50 rounded-xl border border-base-200 transition-all hover:shadow-sm">
-                            <span class="text-lg">🔄</span>
-                            <div>
-                                <p class="font-semibold text-sm">再挑戦</p>
-                                <p class="text-xs text-base-content/70">同じ問題で実力を確認</p>
-                            </div>
+                        <div class="p-6 bg-[#111111] border border-[#2A2A2A] rounded-lg flex flex-col items-center text-center">
+                            <span class="text-3xl mb-3">🔄</span>
+                            <h4 class="font-semibold text-[#FAFAFA] mb-2">再挑戦</h4>
+                            <p class="text-sm text-[#71717A]">同じ問題で実力を確認</p>
                         </div>
                     </div>
                 </div>
             </div>
             
-            <!-- 戻るボタン -->
-            <div class="flex justify-center gap-4">
-                <a href="/" class="btn btn-outline rounded-xl">試験一覧に戻る</a>
-                <button @click="retryExam()" class="btn-gradient">
-                    🔄 もう一度挑戦する
+            <!-- アクションボタン -->
+            <div class="flex flex-col sm:flex-row justify-center gap-4 pt-6">
+                <a href="/" class="sc-btn sc-btn-secondary">
+                    <span class="material-symbols-rounded">arrow_back</span>
+                    試験一覧に戻る
+                </a>
+                <button @click="retryExam()" class="sc-btn sc-btn-primary">
+                    <span class="material-symbols-rounded">refresh</span>
+                    もう一度挑戦する
                 </button>
             </div>
         </div>
     </template>
 </div>
-{% endblock %}
-
-{% block scripts %}
-<script src="/static/js/result.js"></script>
 {% endblock %}
