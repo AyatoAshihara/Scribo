@@ -15,7 +15,7 @@ import boto3
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 
-from config import get_settings
+from app.config import get_settings
 
 # ロガー設定
 logger = logging.getLogger(__name__)

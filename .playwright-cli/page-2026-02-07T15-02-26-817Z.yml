@@ -1,0 +1,117 @@
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - link "edit_note Scribo" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e6]: edit_note
+      - generic [ref=e7]: Scribo
+    - navigation [ref=e8]:
+      - generic [ref=e9]:
+        - generic [ref=e10]: Forge
+        - link "dashboard ダッシュボード" [ref=e11] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e12]: dashboard
+          - generic [ref=e13]: ダッシュボード
+      - generic [ref=e14]:
+        - generic [ref=e15]: Assets
+        - link "inventory_2 準備モジュール" [ref=e16] [cursor=pointer]:
+          - /url: /modules
+          - generic [ref=e17]: inventory_2
+          - generic [ref=e18]: 準備モジュール
+      - generic [ref=e19]:
+        - generic [ref=e20]: Design
+        - link "architecture 論文設計" [ref=e21] [cursor=pointer]:
+          - /url: /designs
+          - generic [ref=e22]: architecture
+          - generic [ref=e23]: 論文設計
+      - generic [ref=e24]:
+        - generic [ref=e25]: Learn
+        - link "history 学習履歴" [ref=e26] [cursor=pointer]:
+          - /url: /history
+          - generic [ref=e27]: history
+          - generic [ref=e28]: 学習履歴
+  - generic [ref=e29]:
+    - banner [ref=e30]:
+      - button "timer タイマー開始" [ref=e34] [cursor=pointer]:
+        - generic [ref=e35]: timer
+        - text: タイマー開始
+    - main [ref=e36]:
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - generic [ref=e41]:
+            - generic [ref=e42]:
+              - heading "基幹システムの刷新方針の策定について" [level=2] [ref=e43]
+              - paragraph [ref=e44]:
+                - generic [ref=e45]: calendar_today
+                - generic [ref=e46]: 令和7年度春期
+            - link "architecture 設計する" [ref=e48] [cursor=pointer]:
+              - /url: /design/IS/YEAR#2025SPRING#ESSAY#Q1
+              - generic [ref=e49]: architecture
+              - text: 設計する
+          - generic [ref=e50]:
+            - paragraph [ref=e52]:
+              - text: これまで、販売や生産などの基幹業務を担っている基幹システムは、導入時点の業務に適合した業務システムとIT基盤を長期にわたって維持、改修してきた結果、システム構造が複雑化していたり、最新技術が適用できない旧式のITであったりすることが多かった。
+              - text: このような状況では、担当するIT要員のスキルが継承できなかったり、必要な IT要員が確保できなかったりするリスクが存在することがある。また、企業が進める業務の変革に迅速に対応できなかったり、IT運用・保守費用がかさみ新たなサービスへのIT投資が捻出できなかったりなど、競合他社に後することもある。
+              - text: ITストラテジストは、これらの経営上の課題を解決するために、基幹システムの刷新方針を策定することがある。その際には、まず、次のような事項を検討し、基幹システムを刷新することの必要性や経営上の有効性を明らかにすることが重要である。
+              - text: ・現行システムの改修ではなく、新しいシステム構造やITへ刷新する必要性は何か。
+              - text: ・新しいシステム構造やITへ刷新することによる、経営上の有効性は何か。
+              - text: そして、刷新によって実現される業務プロセス、業務や組織の必要な見直し方法、優先度を考慮した段階的な移行、刷新の効果と費用などを検討し、基幹システムの刷新方針を策定する。
+              - text: さらに、策定した基幹システムの刷新方針について、事業部門との交渉や調整を行い、事業部門からの協力や支持を得た上で、経営層に説明し、承認を来める。
+              - text: あなたの経験と考えに基づいて、設問ア～ウに従って論述せよ。
+            - generic [ref=e53]:
+              - heading "quiz 設問" [level=3] [ref=e54]:
+                - generic [ref=e55]: quiz
+                - text: 設問
+              - generic [ref=e56]:
+                - heading "設問ア" [level=4] [ref=e57]
+                - paragraph [ref=e58]: あなたが携わった基幹システムの刷新方針の策定の背景にある、事業概要と事業特性、基幹システムの概要と課題を、400字以上800字以内で述べよ。
+              - generic [ref=e59]:
+                - heading "設問イ" [level=4] [ref=e60]
+                - paragraph [ref=e61]: 設問アで述べた基幹システムについて、あなたはどのような刷新方針を策定したか、刷新することの必要性や経営上の有効性を明らかにして、あなたが特に重要と考えて工夫したこととともに、800字以上1,600字以内で具体的に述べよ。
+              - generic [ref=e62]:
+                - heading "設問ウ" [level=4] [ref=e63]
+                - paragraph [ref=e64]: 設問イで述べた基幹システムの刷新方針について、あなたは事業部門とどのような交渉や調整を行い、経営層にどのような説明をしたか、経営層の評価を受けて改善したこととともに、600字以上1,200字以内で具体的に述べよ。
+        - generic [ref=e65]:
+          - generic [ref=e66]:
+            - generic [ref=e67]:
+              - generic [ref=e68]: edit_note
+              - generic [ref=e69]: 回答入力
+            - generic [ref=e70]:
+              - button "手動保存" [ref=e71] [cursor=pointer]:
+                - generic [ref=e72]: save
+              - generic [ref=e73]:
+                - generic [ref=e74]: check_circle
+                - generic [ref=e75]: 自動保存
+          - paragraph [ref=e81]: 0/3 設問完了
+          - generic [ref=e82]:
+            - button "設問ア 0字" [ref=e83] [cursor=pointer]:
+              - text: 設問ア
+              - generic [ref=e84]: 0字
+            - button "設問イ 0字" [ref=e85] [cursor=pointer]:
+              - text: 設問イ
+              - generic [ref=e86]: 0字
+            - button "設問ウ 0字" [ref=e87] [cursor=pointer]:
+              - text: 設問ウ
+              - generic [ref=e88]: 0字
+          - generic [ref=e90]:
+            - generic [ref=e91]:
+              - generic [ref=e92]: "目安: 600〜800字"
+              - generic [ref=e93]: 0 文字
+            - generic [ref=e95]:
+              - generic [ref=e96]: flag
+              - text: あと
+              - generic [ref=e97]: "600"
+              - text: 文字で目標達成！
+            - button "visibility プレビュー" [ref=e99] [cursor=pointer]:
+              - generic [ref=e100]: visibility
+              - generic [ref=e101]: プレビュー
+            - textbox "設問アの回答を入力してください... • 具体的な事例を盛り込む • 数値で効果を示す • 課題と解決策を明確に" [ref=e103]:
+              - /placeholder: "設問アの回答を入力してください...\n\n• 具体的な事例を盛り込む\n• 数値で効果を示す\n• 課題と解決策を明確に"
+          - generic [ref=e104]:
+            - generic [ref=e105]:
+              - generic [ref=e106]: auto_awesome
+              - generic [ref=e107]: 送信後、AIが8つの観点で評価します（約60-90秒）
+            - button "send 回答を送信して採点" [ref=e108] [cursor=pointer]:
+              - generic [ref=e109]: send
+              - generic [ref=e110]: 回答を送信して採点
+    - contentinfo [ref=e111]:
+      - paragraph [ref=e112]: Scribo - The Strategist's Forge

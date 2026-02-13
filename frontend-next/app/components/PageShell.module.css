@@ -1,0 +1,77 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  color: #71717a;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  color: #fafafa;
+  text-wrap: balance;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #a1a1aa;
+  line-height: 1.7;
+  text-wrap: pretty;
+  max-width: 720px;
+}
+
+.body {
+  display: grid;
+  gap: 12px;
+}
+
+.card {
+  background: #0a0a0a;
+  border: 1px solid #1f1f1f;
+  border-radius: 14px;
+  padding: 16px;
+  color: #e5e7eb;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.meta {
+  font-size: 12px;
+  color: #71717a;
+  font-variant-numeric: tabular-nums;
+}
+
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+  color: #e4e4e7;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.linkPrimary {
+  background: #10b981;
+  border-color: #10b981;
+  color: #02160f;
+}

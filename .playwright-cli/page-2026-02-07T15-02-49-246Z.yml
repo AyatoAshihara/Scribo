@@ -1,0 +1,47 @@
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - link "edit_note Scribo" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e6]: edit_note
+      - generic [ref=e7]: Scribo
+    - navigation [ref=e8]:
+      - generic [ref=e9]:
+        - generic [ref=e10]: Forge
+        - link "dashboard ダッシュボード" [ref=e11] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e12]: dashboard
+          - generic [ref=e13]: ダッシュボード
+      - generic [ref=e14]:
+        - generic [ref=e15]: Assets
+        - link "inventory_2 準備モジュール" [ref=e16] [cursor=pointer]:
+          - /url: /modules
+          - generic [ref=e17]: inventory_2
+          - generic [ref=e18]: 準備モジュール
+      - generic [ref=e19]:
+        - generic [ref=e20]: Design
+        - link "architecture 論文設計" [ref=e21] [cursor=pointer]:
+          - /url: /designs
+          - generic [ref=e22]: architecture
+          - generic [ref=e23]: 論文設計
+      - generic [ref=e24]:
+        - generic [ref=e25]: Learn
+        - link "history 学習履歴" [ref=e26] [cursor=pointer]:
+          - /url: /history
+          - generic [ref=e27]: history
+          - generic [ref=e28]: 学習履歴
+  - generic [ref=e29]:
+    - banner [ref=e30]
+    - main [ref=e31]:
+      - generic [ref=e32]:
+        - generic [ref=e33]:
+          - generic [ref=e34]:
+            - heading "準備モジュール" [level=1] [ref=e35]
+            - paragraph [ref=e36]:
+              - generic [ref=e37]: inventory_2
+              - text: 論文の「ネタ」を部品化してストックしましょう
+          - button "add 新規作成" [ref=e38] [cursor=pointer]:
+            - generic [ref=e39]: add
+            - text: 新規作成
+        - paragraph [ref=e42]: 読み込み中...
+    - contentinfo [ref=e43]:
+      - paragraph [ref=e44]: Scribo - The Strategist's Forge

@@ -16,3 +16,18 @@ services:
       - DYNAMODB_SUBMISSION_TABLE=SubmissionTable
       - BEDROCK_MODEL_ID=anthropic.claude-3-5-sonnet-20240620-v1:0
     command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  drawio-mcp:
+    image: node:20-bullseye
+    working_dir: /srv
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+    command: >
+      bash -lc "apt-get update && apt-get install -y git &&
+      rm -rf /srv/drawio-mcp &&
+      git clone --depth 1 https://github.com/jgraph/drawio-mcp.git /srv/drawio-mcp &&
+      cd /srv/drawio-mcp/mcp-app-server &&
+      npm install &&
+      npm start"

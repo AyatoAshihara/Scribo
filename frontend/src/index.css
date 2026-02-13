@@ -1,0 +1,157 @@
+/**
+ * Scribo - Main CSS Entry Point
+ * 
+ * Imports:
+ * 1. Tailwind directives (base, components, utilities)
+ * 2. Design system tokens (CSS custom properties)
+ * 3. Component styles
+ * 4. Baseline-ui compliant resets
+ */
+
+/* ========================================
+   Design System (imported first for CSS cascade)
+   ======================================== */
+@import './styles/tokens.css';
+@import './styles/components.css';
+
+/* ========================================
+   Tailwind Directives
+   ======================================== */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   Baseline-UI Resets
+   ======================================== */
+
+/* Use h-dvh (100dvh) instead of 100vh for better mobile UX */
+html {
+  height: 100dvh;
+  font-feature-settings: "kern" 1;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* ========================================
+   Typography (Baseline-UI)
+   ======================================== */
+
+/* Headings: text-balance for better readability */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+  margin: 0;
+}
+
+/* Body text: text-pretty for natural wrapping */
+p {
+  text-wrap: pretty;
+  margin: 0;
+}
+
+/* Lists: text-pretty */
+ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  text-wrap: pretty;
+}
+
+/* Links: baseline-ui compliant */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ========================================
+   Focus Management (Baseline-UI)
+   ======================================== */
+
+/* Remove default outline and add custom focus-visible */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Form elements */
+input:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   Reduced Motion (Baseline-UI Required)
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   Scrollbar Styling (Dark Mode)
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-hover);
+}
+
+/* Firefox */
+* {
+  scrollbar-color: var(--color-border) var(--color-surface-1);
+  scrollbar-width: thin;
+}
+
+/* ========================================
+   Selection Styling
+   ======================================== */
+
+::selection {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+::-moz-selection {
+  background-color: var(--color-accent);
+  color: white;
+}

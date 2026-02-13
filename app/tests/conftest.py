@@ -179,3 +179,44 @@ def validate_scoring_response(response_data: dict) -> dict:
         "valid": len(errors) == 0,
         "errors": errors
     }
+
+
+# =============================================================================
+# Pytest Configuration
+# =============================================================================
+
+def pytest_addoption(parser):
+    parser.addoption(
+        "--run-real-e2e", action="store_true", default=False, help="run real e2e tests"
+    )
+
+
+def pytest_collection_modifyitems(config, items):
+    if config.getoption("--run-real-e2e"):
+        # --run-real-e2e given in cli: do not skip real_e2e tests
+        return
+    skip_real_e2e = pytest.mark.skip(reason="need --run-real-e2e option to run")
+    for item in items:
+        if "real_e2e" in item.keywords:
+            item.add_marker(skip_real_e2e)
+
+
+
+# =============================================================================
+# Pytest Configuration
+# =============================================================================
+
+def pytest_addoption(parser):
+    parser.addoption(
+        "--run-real-e2e", action="store_true", default=False, help="run real e2e tests"
+    )
+
+
+def pytest_collection_modifyitems(config, items):
+    if config.getoption("--run-real-e2e"):
+        # --run-real-e2e given in cli: do not skip real_e2e tests
+        return
+    skip_real_e2e = pytest.mark.skip(reason="need --run-real-e2e option to run")
+    for item in items:
+        if "real_e2e" in item.keywords:
+            item.add_marker(skip_real_e2e)

@@ -8,16 +8,23 @@ FastAPI + htmx + Jinja2 構成
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 
-from config import get_settings
-from routers import exams, answers, scoring, modules, designs, interview
+from app.config import get_settings
+from app.routers import exams, answers, scoring, modules, designs, interview
+from app.routers.api import health as api_health
 
 settings = get_settings()
+
+
+class UTF8JSONResponse(JSONResponse):
+    """Ensure JSON responses include UTF-8 charset for consistent clients."""
+
+    media_type = "application/json; charset=utf-8"
 
 # レート制限設定
 limiter = Limiter(key_func=get_remote_address)
@@ -53,6 +60,7 @@ app = FastAPI(
     title=settings.app_name,
     description=settings.app_description,
     version="2.0.0",
+    default_response_class=UTF8JSONResponse,
 )
 
 # レート制限ハンドラー登録
@@ -63,10 +71,14 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(SecurityHeadersMiddleware)
 
 # 静的ファイル（CSS, JS）
-app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
 # Jinja2テンプレート
-templates = Jinja2Templates(directory="templates")
+templates = Jinja2Templates(directory="app/templates")
+
+# Jinja2カスタムフィルタ追加
+from urllib.parse import quote
+templates.env.filters['urlencode'] = quote
 
 # ルーター登録
 app.include_router(exams.router, prefix="/api/exams", tags=["exams"])
@@ -75,6 +87,7 @@ app.include_router(scoring.router, prefix="/api/scoring", tags=["scoring"])
 app.include_router(modules.router, prefix="/api/modules", tags=["modules"])
 app.include_router(designs.router, prefix="/api/designs", tags=["designs"])
 app.include_router(interview.router, prefix="/api/interview", tags=["interview"])
+app.include_router(api_health.router, prefix="/api", tags=["health"])
 
 
 # =============================================================================

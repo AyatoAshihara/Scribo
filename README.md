@@ -75,6 +75,17 @@ docker-compose up
 # http://localhost:8000
 ```
 
+### drawio-mcp（任意）
+
+draw.io の MCP Server をローカルで起動したい場合は、下記を実行してください。
+
+```bash
+cd app
+docker-compose up drawio-mcp
+```
+
+詳細は [docs/diagrams/README.md](docs/diagrams/README.md) を参照してください。
+
 ### 直接実行（Dockerなし）
 
 ```bash
@@ -82,6 +93,27 @@ cd app
 pip install -r requirements.txt
 uvicorn main:app --reload
 ```
+
+## テスト
+
+### E2Eテスト (Playwright)
+
+Playwrightを使用したブラウザベースのE2Eテストを実行します。
+
+```bash
+# 1. 依存関係のインストール
+cd app
+pip install -r requirements.txt
+playwright install chromium
+
+# 2. アプリケーションの起動（別ターミナル）
+uvicorn main:app --reload --port 8000
+
+# 3. テストの実行
+pytest tests/e2e/playwright
+```
+
+詳細な手順は [specs/001-playwright-e2e-tests/quickstart.md](specs/001-playwright-e2e-tests/quickstart.md) を参照してください。
 
 ## デプロイ
 

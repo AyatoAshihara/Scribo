@@ -6,7 +6,7 @@ AnswerSubmission モデルの入力検証をテスト
 import pytest
 from pydantic import ValidationError
 
-from routers.answers import AnswerSubmission
+from app.routers.answers import AnswerSubmission
 
 
 class TestAnswerSubmissionValidation:

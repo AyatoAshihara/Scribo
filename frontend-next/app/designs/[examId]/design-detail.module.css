@@ -1,0 +1,70 @@
+.headerCard {
+  border: 1px solid #1f1f1f;
+  border-radius: 14px;
+  padding: 16px;
+  background: #0a0a0a;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.themeTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fafafa;
+  text-wrap: balance;
+}
+
+.meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #a1a1aa;
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryBox {
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #e4e4e7;
+  background: #0f0f0f;
+  display: grid;
+  gap: 4px;
+}
+
+.section {
+  border: 1px solid #1f1f1f;
+  border-radius: 14px;
+  padding: 16px;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fafafa;
+  text-wrap: balance;
+}
+
+.codeBlock {
+  font-size: 12px;
+  color: #a1a1aa;
+  background: #0f0f0f;
+  border: 1px solid #1f1f1f;
+  border-radius: 12px;
+  padding: 12px;
+  white-space: pre-wrap;
+  text-wrap: pretty;
+  font-variant-numeric: tabular-nums;
+}
+
+.emptyState {
+  font-size: 12px;
+  color: #a1a1aa;
+}

@@ -1,0 +1,219 @@
+.layout {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid #1f1f1f;
+  border-radius: 14px;
+  padding: 16px;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fafafa;
+  text-wrap: balance;
+}
+
+.cardMeta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #a1a1aa;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+.sectionLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e4e4e7;
+}
+
+.problemContent {
+  white-space: pre-wrap;
+  text-wrap: pretty;
+  line-height: 1.7;
+}
+
+.questionList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.questionItem {
+  border: 1px solid #1f1f1f;
+  border-radius: 12px;
+  padding: 12px;
+  background: #0f0f0f;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.questionKey {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.questionText {
+  font-size: 12px;
+  color: #a1a1aa;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.answerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.answerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.wordMeta {
+  font-size: 11px;
+  color: #a1a1aa;
+  font-variant-numeric: tabular-nums;
+}
+
+.textarea {
+  min-height: 160px;
+  border: 1px solid #2a2a2a;
+  background: #0f0f0f;
+  color: #e4e4e7;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.cardFooter {
+  border-top: 1px solid #1f1f1f;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.primaryButton {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #10b981;
+  background: #10b981;
+  color: #02160f;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondaryButton {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+  background: #0f0f0f;
+  color: #e4e4e7;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #10b981;
+  background: #10b981;
+  color: #02160f;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+  color: #e4e4e7;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.helperText {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.statusBadge {
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  height: fit-content;
+}
+
+.loading {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #1f1f1f;
+  background: #0a0a0a;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.error {
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  background: rgba(185, 28, 28, 0.12);
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #fca5a5;
+  font-size: 12px;
+}
+
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible,
+.primaryLink:focus-visible,
+.secondaryLink:focus-visible,
+.textarea:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}

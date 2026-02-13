@@ -1,0 +1,111 @@
+<!-- 
+問題カードコンポーネント（OOUI-H2）
+
+HIG原則:
+- Feedback: 状態バッジで進捗が即座に視認できる
+- Affordance: カード全体がクリック可能、ホバーでアクションボタン表示
+
+OOUI原則:
+- 状態表示: オブジェクト（問題）の状態が見える
+- オブジェクト→アクション: カードクリック→詳細→アクション選択
+-->
+
+{% for exam in exams %}
+    {% set exam_type = exam.exam_type %}
+    {% set problem_id = exam.problem_id %}
+    {% set encoded_problem_id = problem_id | urlencode %}
+    
+    <div 
+        class="sc-card group hover:border-accent transition-all duration-200 cursor-pointer animate-fade-in"
+        x-data="{ 
+            status: null,
+            loading: true,
+            async loadStatus() {
+                try {
+                    const response = await fetch('/api/exams/{{ exam_type }}/{{ problem_id | urlencode }}/status');
+                    if (response.ok) {
+                        this.status = await response.json();
+                    }
+                } catch (err) {
+                    // Silently fail - status badges will show default state
+                    // TODO: Add error tracking service (e.g., Sentry)
+                } finally {
+                    this.loading = false;
+                }
+            }
+        }"
+        x-init="loadStatus()"
+        @click="window.location.href='/exam/{{ exam_type }}/{{ encoded_problem_id }}'">
+        
+        <div class="sc-card-body">
+            <!-- ヘッダー: タイトル + 年度 -->
+            <div class="flex justify-between items-start mb-3">
+                <h3 class="text-lg font-semibold text-[#FAFAFA] group-hover:text-accent transition-colors duration-150 text-balance flex-1">
+                    {{ exam.title }}
+                </h3>
+                <span class="text-xs text-[#71717A] ml-2 whitespace-nowrap">
+                    {{ exam.year_term }}
+                </span>
+            </div>
+            
+            <!-- 状態表示行 -->
+            <div class="flex items-center gap-2 text-sm mb-3" x-show="!loading">
+                <!-- 設計書バッジ -->
+                <span 
+                    class="sc-badge font-medium"
+                    :class="status && status.design.exists ? 'sc-badge-success' : 'sc-badge-neutral'"
+                    x-text="status && status.design.exists ? '✓ 設計書' : '○ 設計書'">
+                </span>
+                
+                <!-- 回答バッジ -->
+                <span 
+                    class="sc-badge font-medium"
+                    :class="status && status.answer.exists ? 'sc-badge-accent' : 'sc-badge-neutral'"
+                    x-text="status && status.answer.exists ? '✓ 回答' : '○ 回答'">
+                </span>
+                
+                <!-- 結果バッジ（存在時のみ） -->
+                <span 
+                    x-show="status && status.result.exists"
+                    class="sc-badge font-semibold"
+                    :class="{
+                        'sc-badge-success': status && status.result.rank === 'A',
+                        'sc-badge-warning': status && status.result.rank === 'B',
+                        'sc-badge-error': status && ['C', 'D'].includes(status?.result?.rank)
+                    }"
+                    x-text="status && status.result.rank ? status.result.rank + 'ランク' : ''">
+                </span>
+            </div>
+            
+            <!-- ローディング -->
+            <div x-show="loading" class="flex items-center gap-2 text-sm text-[#71717A] mb-3">
+                <div class="sc-spinner-sm"></div>
+                <span>状態を確認中...</span>
+            </div>
+            
+            <!-- アクションボタン（ホバー時表示） -->
+            <div class="flex gap-2 mt-4 pt-4 border-t border-[#2A2A2A] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                <a 
+                    href="/exam/{{ exam_type }}/{{ encoded_problem_id }}" 
+                    class="sc-btn sc-btn-sm sc-btn-secondary flex-1 justify-center" 
+                    @click.stop>
+                    <span class="material-symbols-rounded text-sm">edit_note</span>
+                    回答する
+                </a>
+                <a 
+                    href="/design/{{ exam_type }}/{{ encoded_problem_id }}" 
+                    class="sc-btn sc-btn-sm sc-btn-primary flex-1 justify-center" 
+                    @click.stop>
+                    <span class="material-symbols-rounded text-sm">architecture</span>
+                    設計する
+                </a>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+
+{% if not exams %}
+    <div class="col-span-full">
+        <p class="text-center text-[#71717A] py-12">該当する試験がありません</p>
+    </div>
+{% endif %}

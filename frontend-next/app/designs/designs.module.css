@@ -1,0 +1,242 @@
+.pageActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.secondaryButton {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+  background: #0f0f0f;
+  color: #e4e4e7;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryButton {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #10b981;
+  background: #10b981;
+  color: #02160f;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible,
+.closeButton:focus-visible,
+.retry:focus-visible,
+.secondaryLink:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+
+.listHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.listTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fafafa;
+  text-wrap: balance;
+}
+
+.listHint {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.listCount {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.loading {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #1f1f1f;
+  background: #0a0a0a;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.error {
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  background: rgba(185, 28, 28, 0.12);
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #fca5a5;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.retry {
+  border: 1px solid #2a2a2a;
+  background: #0f0f0f;
+  color: #e4e4e7;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.listGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.emptyCard {
+  border: 1px dashed #2a2a2a;
+  border-radius: 14px;
+  padding: 18px;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.emptyTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.emptyHint {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.listCard {
+  border: 1px solid #1f1f1f;
+  border-radius: 14px;
+  padding: 14px;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.listCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.listCardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fafafa;
+  text-wrap: balance;
+}
+
+.listCardMeta {
+  font-size: 11px;
+  color: #71717a;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.listBadge {
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  height: fit-content;
+}
+
+.listCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.cardActions {
+  margin-top: 6px;
+}
+
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+  color: #e4e4e7;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.listStat {
+  text-wrap: pretty;
+}
+
+.dialog {
+  width: min(860px, 92vw);
+  border: 1px solid #1f1f1f;
+  background: #0a0a0a;
+  color: #ededed;
+  padding: 18px;
+  border-radius: 16px;
+  max-height: 80dvh;
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.dialogHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.dialogTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.dialogHint {
+  font-size: 12px;
+  color: #a1a1aa;
+  margin-top: 4px;
+}
+
+.closeButton {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+  background: #0f0f0f;
+  color: #e4e4e7;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(80dvh - 120px);
+  overflow: auto;
+}

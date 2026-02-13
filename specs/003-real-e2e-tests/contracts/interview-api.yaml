@@ -1,0 +1,36 @@
+﻿openapi: 3.0.0
+info:
+  title: Scribo Interview API
+  version: 1.0.0
+paths:
+  /api/interview/generate/{exam_id}:
+    post:
+      summary: Generate Design Proposal
+      parameters:
+        - name: exam_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful generation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  theme:
+                    type: string
+                  breakdown:
+                    type: object
+                    additionalProperties:
+                      type: string
+                  structure:
+                    type: array
+                    items:
+                      type: object
+                  module_map:
+                    type: object
+        '500':
+          description: Server Error

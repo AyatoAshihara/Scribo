@@ -1,0 +1,47 @@
+openapi: 3.0.0
+info:
+  title: Answers API
+  version: 1.0.0
+paths:
+  /api/answers:
+    post:
+      summary: Save or Submit Answer
+      description: Creates a new submission or updates an existing one if submission_id is provided.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                submission_id:
+                  type: string
+                  format: uuid
+                  description: Optional. If provided, updates existing draft.
+                exam_type:
+                  type: string
+                  enum: [IS, PM, SA, ST]
+                problem_id:
+                  type: string
+                answers:
+                  type: object
+                  additionalProperties:
+                    type: string
+                status:
+                  type: string
+                  enum: [draft, submitted]
+                  default: draft
+      responses:
+        '200':
+          description: Saved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  submission_id:
+                    type: string
+                  submitted_at:
+                    type: string
+                  message:
+                    type: string

@@ -22,16 +22,118 @@ function problemViewer(examType, problemId) {
             '設問ウ': { min: 600, max: 800 }
         },
         storageKey: `scribo-answer:${examType}:${problemId}`,
+        submissionIdKey: `scribo-submission-id:${examType}:${problemId}`,
+        submissionId: null,
+        lastSavedAt: null,
+        isSaving: false,
+        previewMode: false,
         
         async init() {
+            // submission_idの復元または生成
+            this.initSubmissionId();
+
             // ローカルストレージから回答を復元
             this.restoreAnswers();
             
             // 問題データを取得
             await this.fetchProblem();
             
+            // サーバーから最新の下書きを取得（オプション）
+            // await this.fetchDraft(); 
+
+            // 自動保存のタイマーセット (30秒ごと)
+            setInterval(() => {
+                if (this.hasChanges()) {
+                    this.saveDraft(true);
+                }
+            }, 30000);
+            
             // Alpine.storeに登録（ダイアログから参照用）
             Alpine.store('problem', this);
+        },
+
+        initSubmissionId() {
+            const storedId = storage.get(this.submissionIdKey);
+            if (storedId) {
+                this.submissionId = storedId;
+            } else {
+                this.submissionId = this.generateUUID();
+                storage.set(this.submissionIdKey, this.submissionId);
+            }
+        },
+
+        generateUUID() {
+            if (window.crypto && window.crypto.randomUUID) {
+                return window.crypto.randomUUID();
+            }
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        },
+        
+        hasChanges() {
+            // 簡易的な変更チェック（本来は前回保存時と比較すべきだが、ここでは回答があるかどうかで判定）
+            return Object.values(this.answers).some(a => a.length > 0);
+        },
+
+        async fetchDraft() {
+            if (!this.submissionId) return;
+            try {
+                const response = await fetch(`/api/answers/${this.submissionId}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    // サーバーのデータが新しければ採用するロジックなどが本来は必要
+                    // ここではローカルストレージ優先とし、マージはしない
+                    console.log("Draft found on server:", data);
+                }
+            } catch (e) {
+                console.log("No draft found on server or error:", e);
+            }
+        },
+        
+        async saveDraft(silent = false) {
+            if (this.isSaving) return;
+            this.isSaving = true;
+            
+            try {
+                const response = await fetch('/api/answers', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        submission_id: this.submissionId,
+                        exam_type: this.examType,
+                        problem_id: this.problemId,
+                        answers: this.answers,
+                        status: 'draft',
+                        metadata: {
+                            word_counts: {
+                                '設問ア': this.getWordCount('設問ア'),
+                                '設問イ': this.getWordCount('設問イ'),
+                                '設問ウ': this.getWordCount('設問ウ')
+                            }
+                        }
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error('下書き保存に失敗しました');
+                }
+                
+                this.lastSavedAt = new Date();
+                if (!silent) {
+                    showToast('下書きを保存しました', 'success');
+                }
+            } catch (e) {
+                console.error(e);
+                if (!silent) {
+                    showToast('下書き保存に失敗しました', 'error');
+                }
+            } finally {
+                this.isSaving = false;
+            }
         },
         
         async fetchProblem() {
@@ -140,6 +242,15 @@ function problemViewer(examType, problemId) {
                 .replace(/^/, '<p>')
                 .replace(/$/, '</p>');
         },
+
+        renderMarkdown(content) {
+            if (!content) return '<p class="text-base-content/50 italic">（回答が入力されていません）</p>';
+            try {
+                return marked.parse(content);
+            } catch (e) {
+                return this.formatContent(content);
+            }
+        },
         
         saveToLocalStorage() {
             storage.set(this.storageKey, {
@@ -188,9 +299,11 @@ function problemViewer(examType, problemId) {
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
+                        submission_id: this.submissionId,
                         exam_type: this.examType,
                         problem_id: this.problemId,
                         answers: this.answers,
+                        status: 'submitted',
                         metadata: {
                             word_counts: {
                                 '設問ア': this.getWordCount('設問ア'),
@@ -226,6 +339,7 @@ function problemViewer(examType, problemId) {
                 
                 // ローカルストレージをクリア
                 storage.remove(this.storageKey);
+                storage.remove(this.submissionIdKey);
                 
                 // 結果ページへ遷移
                 window.location.href = `/result/${result.submission_id}`;

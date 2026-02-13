@@ -3,8 +3,8 @@ from unittest.mock import MagicMock, patch
 from datetime import datetime
 import json
 
-from services.interview import InterviewService
-from models.interview import InterviewSession, ChatMessage, Role, DesignProposal
+from app.services.interview import InterviewService
+from app.models.interview import InterviewSession, ChatMessage, Role, DesignProposal
 
 # Mock data
 MOCK_USER_ID = "demo-user"

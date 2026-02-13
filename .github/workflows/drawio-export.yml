@@ -1,0 +1,47 @@
+name: Export draw.io diagrams
+
+on:
+  push:
+    paths:
+      - 'docs/diagrams/**.drawio'
+  pull_request:
+    paths:
+      - 'docs/diagrams/**.drawio'
+
+jobs:
+  export-drawio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Ensure export directory
+        run: mkdir -p docs/diagrams/exports
+
+      - name: Export .drawio → PNG & SVG (using jgraph/drawio)
+        run: |
+          set -euo pipefail
+          changed_files=$(git ls-files 'docs/diagrams/*.drawio' || true)
+          if [ -z "$changed_files" ]; then
+            echo "No .drawio files found"
+            exit 0
+          fi
+          for f in $changed_files; do
+            echo "Exporting $f"
+            docker run --rm -v "${{ github.workspace }}:/work" jgraph/drawio --export --format png --output "/work/${f%.drawio}.png" "/work/$f"
+            docker run --rm -v "${{ github.workspace }}:/work" jgraph/drawio --export --format svg --output "/work/${f%.drawio}.svg" "/work/$f"
+          done
+
+      - name: Commit exported images
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/diagrams/*.png docs/diagrams/*.svg || true
+          if git diff --staged --quiet; then
+            echo "No exported images to commit"
+          else
+            git commit -m "chore(diagrams): export .drawio → png/svg [skip ci]" || true
+            git push origin HEAD:${{ github.ref_name }} || true
+          fi

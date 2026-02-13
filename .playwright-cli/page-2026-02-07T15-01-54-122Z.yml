@@ -1,0 +1,217 @@
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - link "edit_note Scribo" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e6]: edit_note
+      - generic [ref=e7]: Scribo
+    - navigation [ref=e8]:
+      - generic [ref=e9]:
+        - generic [ref=e10]: Forge
+        - link "dashboard ダッシュボード" [ref=e11] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e12]: dashboard
+          - generic [ref=e13]: ダッシュボード
+      - generic [ref=e14]:
+        - generic [ref=e15]: Assets
+        - link "inventory_2 準備モジュール" [ref=e16] [cursor=pointer]:
+          - /url: /modules
+          - generic [ref=e17]: inventory_2
+          - generic [ref=e18]: 準備モジュール
+      - generic [ref=e19]:
+        - generic [ref=e20]: Design
+        - link "architecture 論文設計" [ref=e21] [cursor=pointer]:
+          - /url: /designs
+          - generic [ref=e22]: architecture
+          - generic [ref=e23]: 論文設計
+      - generic [ref=e24]:
+        - generic [ref=e25]: Learn
+        - link "history 学習履歴" [ref=e26] [cursor=pointer]:
+          - /url: /history
+          - generic [ref=e27]: history
+          - generic [ref=e28]: 学習履歴
+  - generic [ref=e29]:
+    - banner [ref=e30]
+    - main [ref=e31]:
+      - generic [ref=e32]:
+        - generic [ref=e33]:
+          - heading "The Strategist's Forge" [level=1] [ref=e34]
+          - paragraph [ref=e35]: ITストラテジスト論述試験の学習を、戦略的に。
+        - heading "試験一覧" [level=2] [ref=e37]
+        - generic [ref=e38]:
+          - generic [ref=e39]:
+            - button "ITストラテジスト" [ref=e40] [cursor=pointer]
+            - button "プロジェクトマネージャ" [ref=e41] [cursor=pointer]
+            - button "システムアーキテクト" [ref=e42] [cursor=pointer]
+          - generic [ref=e47]:
+            - generic [ref=e49]:
+              - generic [ref=e50]:
+                - generic [ref=e51]:
+                  - heading "基幹システムの刷新方針の策定について" [level=3] [ref=e52]
+                  - generic [ref=e53]:
+                    - generic [ref=e54]: calendar_today
+                    - generic [ref=e55]: 令和7年度春期
+                - generic [ref=e56]: 論述
+              - generic [ref=e57]:
+                - link "edit_note 解答" [ref=e58] [cursor=pointer]:
+                  - /url: /exam/IS/YEAR%232025SPRING%23ESSAY%23Q1
+                  - generic [ref=e59]: edit_note
+                  - text: 解答
+                - link "architecture 設計" [ref=e60] [cursor=pointer]:
+                  - /url: /design/IS/YEAR%232025SPRING%23ESSAY%23Q1
+                  - generic [ref=e61]: architecture
+                  - text: 設計
+            - generic [ref=e63]:
+              - generic [ref=e64]:
+                - generic [ref=e65]:
+                  - heading "DXの企画策定について" [level=3] [ref=e66]
+                  - generic [ref=e67]:
+                    - generic [ref=e68]: calendar_today
+                    - generic [ref=e69]: 令和7年度春期
+                - generic [ref=e70]: 論述
+              - generic [ref=e71]:
+                - link "edit_note 解答" [ref=e72] [cursor=pointer]:
+                  - /url: /exam/IS/YEAR%232025SPRING%23ESSAY%23Q2
+                  - generic [ref=e73]: edit_note
+                  - text: 解答
+                - link "architecture 設計" [ref=e74] [cursor=pointer]:
+                  - /url: /design/IS/YEAR%232025SPRING%23ESSAY%23Q2
+                  - generic [ref=e75]: architecture
+                  - text: 設計
+            - generic [ref=e77]:
+              - generic [ref=e78]:
+                - generic [ref=e79]:
+                  - heading "DX(デジタルトランスフォーメーション)の実現に向けた新たな情報技術の採用について" [level=3] [ref=e80]
+                  - generic [ref=e81]:
+                    - generic [ref=e82]: calendar_today
+                    - generic [ref=e83]: 令和6年度春期
+                - generic [ref=e84]: 論述
+              - generic [ref=e85]:
+                - link "edit_note 解答" [ref=e86] [cursor=pointer]:
+                  - /url: /exam/IS/YEAR%232024SPRING%23ESSAY%23Q1
+                  - generic [ref=e87]: edit_note
+                  - text: 解答
+                - link "architecture 設計" [ref=e88] [cursor=pointer]:
+                  - /url: /design/IS/YEAR%232024SPRING%23ESSAY%23Q1
+                  - generic [ref=e89]: architecture
+                  - text: 設計
+            - generic [ref=e91]:
+              - generic [ref=e92]:
+                - generic [ref=e93]:
+                  - heading "新しいビジネスモデルの策定について" [level=3] [ref=e94]
+                  - generic [ref=e95]:
+                    - generic [ref=e96]: calendar_today
+                    - generic [ref=e97]: 令和6年度春期
+                - generic [ref=e98]: 論述
+              - generic [ref=e99]:
+                - link "edit_note 解答" [ref=e100] [cursor=pointer]:
+                  - /url: /exam/IS/YEAR%232024SPRING%23ESSAY%23Q2
+                  - generic [ref=e101]: edit_note
+                  - text: 解答
+                - link "architecture 設計" [ref=e102] [cursor=pointer]:
+                  - /url: /design/IS/YEAR%232024SPRING%23ESSAY%23Q2
+                  - generic [ref=e103]: architecture
+                  - text: 設計
+            - generic [ref=e105]:
+              - generic [ref=e106]:
+                - generic [ref=e107]:
+                  - heading "ITシステムに関わる改修要望の分析と対応方針の立案について" [level=3] [ref=e108]
+                  - generic [ref=e109]:
+                    - generic [ref=e110]: calendar_today
+                    - generic [ref=e111]: 令和5年度春期
+                - generic [ref=e112]: 論述
+              - generic [ref=e113]:
+                - link "edit_note 解答" [ref=e114] [cursor=pointer]:
+                  - /url: /exam/IS/YEAR%232023SPRING%23ESSAY%23Q1
+                  - generic [ref=e115]: edit_note
+                  - text: 解答
+                - link "architecture 設計" [ref=e116] [cursor=pointer]:
+                  - /url: /design/IS/YEAR%232023SPRING%23ESSAY%23Q1
+                  - generic [ref=e117]: architecture
+                  - text: 設計
+            - generic [ref=e119]:
+              - generic [ref=e120]:
+                - generic [ref=e121]:
+                  - heading "個別システム化計画におけるシステムリスク対応方針の立案について" [level=3] [ref=e122]
+                  - generic [ref=e123]:
+                    - generic [ref=e124]: calendar_today
+                    - generic [ref=e125]: 令和5年度春期
+                - generic [ref=e126]: 論述
+              - generic [ref=e127]:
+                - link "edit_note 解答" [ref=e128] [cursor=pointer]:
+                  - /url: /exam/IS/YEAR%232023SPRING%23ESSAY%23Q2
+                  - generic [ref=e129]: edit_note
+                  - text: 解答
+                - link "architecture 設計" [ref=e130] [cursor=pointer]:
+                  - /url: /design/IS/YEAR%232023SPRING%23ESSAY%23Q2
+                  - generic [ref=e131]: architecture
+                  - text: 設計
+            - generic [ref=e133]:
+              - generic [ref=e134]:
+                - generic [ref=e135]:
+                  - heading "ITを活用した顧客満足度を向上させる新商品や新サービスの企画について" [level=3] [ref=e136]
+                  - generic [ref=e137]:
+                    - generic [ref=e138]: calendar_today
+                    - generic [ref=e139]: 令和4年度春期
+                - generic [ref=e140]: 論述
+              - generic [ref=e141]:
+                - link "edit_note 解答" [ref=e142] [cursor=pointer]:
+                  - /url: /exam/IS/YEAR%232022SPRING%23ESSAY%23Q1
+                  - generic [ref=e143]: edit_note
+                  - text: 解答
+                - link "architecture 設計" [ref=e144] [cursor=pointer]:
+                  - /url: /design/IS/YEAR%232022SPRING%23ESSAY%23Q1
+                  - generic [ref=e145]: architecture
+                  - text: 設計
+            - generic [ref=e147]:
+              - generic [ref=e148]:
+                - generic [ref=e149]:
+                  - heading "基幹システムの再構築における開発の優先順位付けについて" [level=3] [ref=e150]
+                  - generic [ref=e151]:
+                    - generic [ref=e152]: calendar_today
+                    - generic [ref=e153]: 令和4年度春期
+                - generic [ref=e154]: 論述
+              - generic [ref=e155]:
+                - link "edit_note 解答" [ref=e156] [cursor=pointer]:
+                  - /url: /exam/IS/YEAR%232022SPRING%23ESSAY%23Q2
+                  - generic [ref=e157]: edit_note
+                  - text: 解答
+                - link "architecture 設計" [ref=e158] [cursor=pointer]:
+                  - /url: /design/IS/YEAR%232022SPRING%23ESSAY%23Q2
+                  - generic [ref=e159]: architecture
+                  - text: 設計
+            - generic [ref=e161]:
+              - generic [ref=e162]:
+                - generic [ref=e163]:
+                  - heading "デジタルトランスフォーメーションを実現するための新サービスの企画について" [level=3] [ref=e164]
+                  - generic [ref=e165]:
+                    - generic [ref=e166]: calendar_today
+                    - generic [ref=e167]: 令和3年度春期
+                - generic [ref=e168]: 論述
+              - generic [ref=e169]:
+                - link "edit_note 解答" [ref=e170] [cursor=pointer]:
+                  - /url: /exam/IS/YEAR%232021SPRING%23ESSAY%23Q1
+                  - generic [ref=e171]: edit_note
+                  - text: 解答
+                - link "architecture 設計" [ref=e172] [cursor=pointer]:
+                  - /url: /design/IS/YEAR%232021SPRING%23ESSAY%23Q1
+                  - generic [ref=e173]: architecture
+                  - text: 設計
+            - generic [ref=e175]:
+              - generic [ref=e176]:
+                - generic [ref=e177]:
+                  - heading "個別システム化構想におけるステークホルダの意見調整について" [level=3] [ref=e178]
+                  - generic [ref=e179]:
+                    - generic [ref=e180]: calendar_today
+                    - generic [ref=e181]: 令和3年度春期
+                - generic [ref=e182]: 論述
+              - generic [ref=e183]:
+                - link "edit_note 解答" [ref=e184] [cursor=pointer]:
+                  - /url: /exam/IS/YEAR%232021SPRING%23ESSAY%23Q2
+                  - generic [ref=e185]: edit_note
+                  - text: 解答
+                - link "architecture 設計" [ref=e186] [cursor=pointer]:
+                  - /url: /design/IS/YEAR%232021SPRING%23ESSAY%23Q2
+                  - generic [ref=e187]: architecture
+                  - text: 設計
+    - contentinfo [ref=e45]:
+      - paragraph [ref=e46]: Scribo - The Strategist's Forge

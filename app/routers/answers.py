@@ -11,7 +11,7 @@ import uuid
 import re
 import boto3
 
-from config import get_settings
+from app.config import get_settings
 
 router = APIRouter()
 settings = get_settings()
@@ -27,6 +27,8 @@ class AnswerSubmission(BaseModel):
     problem_id: str = Field(..., min_length=1, max_length=100, description="問題ID")
     answers: Dict[str, str]  # {"設問ア": "...", "設問イ": "...", "設問ウ": "..."}
     metadata: Optional[Dict] = None
+    submission_id: Optional[str] = Field(None, description="既存の回答を更新する場合のID")
+    status: Literal["draft", "submitted"] = Field("draft", description="ステータス (draft/submitted)")
     
     @field_validator('problem_id')
     @classmethod
@@ -68,17 +70,19 @@ async def submit_answer(submission: AnswerSubmission):
         保存結果（submission_id含む）
     """
     try:
-        submission_id = str(uuid.uuid4())
+        # submission_idが指定されていればそれを使用、なければ新規生成
+        submission_id = submission.submission_id if submission.submission_id else str(uuid.uuid4())
         submitted_at = datetime.utcnow().isoformat() + "Z"
         
         # DynamoDBに保存（キーはsubmission_idのみ）
+        # put_itemは同じキーがあれば上書き（Upsert）になる
         item = {
             "submission_id": submission_id,
             "exam_type": submission.exam_type,
             "problem_id": submission.problem_id,
             "answers": submission.answers,
             "submitted_at": submitted_at,
-            "status": "submitted",
+            "status": submission.status,
         }
         
         if submission.metadata:
@@ -86,48 +90,58 @@ async def submit_answer(submission: AnswerSubmission):
         
         submission_table.put_item(Item=item)
         
+        message = "回答を下書き保存しました" if submission.status == "draft" else "回答を提出しました"
+        
         return AnswerResponse(
             submission_id=submission_id,
             submitted_at=submitted_at,
-            message="回答を保存しました"
+            message=message
         )
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"回答の保存に失敗しました: {str(e)}")
 
 
-@router.get("/{submission_id}")
+class AnswerDetail(BaseModel):
+    """回答詳細レスポンス"""
+    submission_id: str
+    exam_type: str
+    problem_id: str
+    answers: Dict[str, str]
+    status: str
+    submitted_at: str
+    metadata: Optional[Dict] = None
+
+
+@router.get("/{submission_id}", response_model=AnswerDetail)
 async def get_answer(submission_id: str):
     """
-    保存済み回答を取得
+    回答を取得
     
     Args:
-        submission_id: 提出ID
+        submission_id: 回答ID
     
     Returns:
-        回答データ
+        回答詳細
     """
     try:
-        response = submission_table.get_item(
-            Key={
-                "submission_id": submission_id
-            }
-        )
-        
+        response = submission_table.get_item(Key={"submission_id": submission_id})
         item = response.get("Item")
+        
         if not item:
             raise HTTPException(status_code=404, detail="回答が見つかりません")
-        
-        return {
-            "submission_id": item.get("submission_id"),
-            "exam_type": item.get("exam_type"),
-            "problem_id": item.get("problem_id"),
-            "answers": item.get("answers", {}),
-            "submitted_at": item.get("submitted_at"),
-            "status": item.get("status"),
-        }
-        
-    except HTTPException:
-        raise
+            
+        return AnswerDetail(
+            submission_id=item["submission_id"],
+            exam_type=item["exam_type"],
+            problem_id=item["problem_id"],
+            answers=item["answers"],
+            status=item.get("status", "submitted"),  # Default to submitted for backward compatibility
+            submitted_at=item["submitted_at"],
+            metadata=item.get("metadata")
+        )
     except Exception as e:
+        # 404はそのまま再送出
+        if isinstance(e, HTTPException):
+            raise e
         raise HTTPException(status_code=500, detail=f"回答の取得に失敗しました: {str(e)}")

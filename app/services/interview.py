@@ -4,8 +4,8 @@ from datetime import datetime
 from typing import Optional
 import json
 
-from config import get_settings
-from models.interview import InterviewSession, ChatMessage, Role, DesignProposal
+from app.config import get_settings
+from app.models.interview import InterviewSession, ChatMessage, Role, DesignProposal
 
 settings = get_settings()
 
