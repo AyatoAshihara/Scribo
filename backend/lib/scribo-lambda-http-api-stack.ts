@@ -2,6 +2,8 @@ import * as cdk from 'aws-cdk-lib';
 import { Construct } from 'constructs';
 import * as apigwv2 from 'aws-cdk-lib/aws-apigatewayv2';
 import * as apigwv2Integrations from 'aws-cdk-lib/aws-apigatewayv2-integrations';
+import * as apigwv2Authorizers from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
+import * as cognito from 'aws-cdk-lib/aws-cognito';
 import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as iam from 'aws-cdk-lib/aws-iam';
@@ -16,6 +18,8 @@ export interface ScriboLambdaHttpApiStackProps extends cdk.StackProps {
   interviewSessionTableName?: string;
   essayBucketName?: string;
   bedrockModelId?: string;
+  userPoolId?: string;
+  enableAuth?: boolean;
 }
 
 export class ScriboLambdaHttpApiStack extends cdk.Stack {
@@ -100,12 +104,58 @@ export class ScriboLambdaHttpApiStack extends cdk.Stack {
       apiFunction
     );
 
+    // Optional: Cognito JWT Authorizer
+    let authorizer: apigwv2Authorizers.HttpJwtAuthorizer | undefined;
+    if (props.enableAuth && props.userPoolId) {
+      const userPool = cognito.UserPool.fromUserPoolId(this, 'UserPool', props.userPoolId);
+      const userPoolClientId = cdk.Fn.importValue('ScriboUserPoolClientId');
+
+      authorizer = new apigwv2Authorizers.HttpJwtAuthorizer(
+        'CognitoAuthorizer',
+        `https://cognito-idp.${this.region}.amazonaws.com/${userPool.userPoolId}`, {
+        jwtAudience: [userPoolClientId],
+        }
+      );
+    }
+
+    // Public routes (no auth)
     httpApi.addRoutes({
       path: '/',
       methods: [apigwv2.HttpMethod.ANY],
       integration,
     });
 
+    httpApi.addRoutes({
+      path: '/api/health',
+      methods: [apigwv2.HttpMethod.GET],
+      integration,
+    });
+
+    httpApi.addRoutes({
+      path: '/api/exams',
+      methods: [apigwv2.HttpMethod.GET],
+      integration,
+    });
+
+    // Protected routes (with auth if enabled)
+    const protectedRoutes = [
+      '/api/answers',
+      '/api/scoring',
+      '/api/modules',
+      '/api/designs',
+      '/api/interview',
+    ];
+
+    protectedRoutes.forEach((route) => {
+      httpApi.addRoutes({
+        path: `${route}/{proxy+}`,
+        methods: [apigwv2.HttpMethod.ANY],
+        integration,
+        authorizer: authorizer,
+      });
+    });
+
+    // Fallback route
     httpApi.addRoutes({
       path: '/{proxy+}',
       methods: [apigwv2.HttpMethod.ANY],
